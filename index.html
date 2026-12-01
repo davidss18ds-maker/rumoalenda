@@ -31,7 +31,7 @@
 :root{color-scheme:dark;--bg:#071a10;--pitch:#0d3320;--pitch2:#0a2a1a;--card:#11301f;--card2:#163a26;--line:rgba(255,255,255,.12);--ink:#eef6ef;--mute:#a9c2b1;--gold:#f4c430;--blue:#5ab8ff;--grey:#a7b3ad;--red:#ff6b6b;--green:#4ade80}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#1d5a37 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#1d5a37 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 70px,transparent 70px 140px);z-index:0}
 .app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:12px 16px 80px}
 h1,h2,h3,.num{font-family:"Barlow Condensed",sans-serif;letter-spacing:.01em}
@@ -197,7 +197,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 :root{--bg:#070b09;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);--line:rgba(255,255,255,.09);--ink:#f1f5f2;--mute:#94a39b;--acc:#b9f24b;--gold:#f4c430}
 body{background:radial-gradient(70% 45% at 85% -5%,rgba(185,242,75,.16),transparent 70%),radial-gradient(60% 40% at 0% 10%,rgba(40,140,90,.22),transparent 70%),var(--bg) fixed}
 body::before{background:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/44px 100%;mask:linear-gradient(#000,transparent 75%)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .btn{background:var(--acc);color:#0d1600;border-radius:16px;box-shadow:0 10px 28px rgba(185,242,75,.22);font-size:21px}
 .btn:active{transform:scale(.98);box-shadow:0 4px 14px rgba(185,242,75,.2)}
 .btn.sec{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
@@ -270,7 +270,7 @@ input.t{background:rgba(255,255,255,.05);border:1px solid var(--line)}input.t:fo
 .stat.tap i{position:absolute;right:12px;top:10px;font-style:normal;color:var(--acc);font-size:22px;line-height:1}
 .stat.tap:active{transform:scale(.97);border-color:var(--acc)}
 .sheet{position:fixed;inset:0;z-index:50}.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);animation:fd .2s}
-.sh-box{position:absolute;left:0;right:0;bottom:0;max-height:82vh;display:flex;flex-direction:column;background:#0e1512;border-radius:22px 22px 0 0;border-top:1px solid var(--line);animation:up .25s ease-out;max-width:720px;margin:0 auto}
+.sh-box{position:absolute;left:0;right:0;bottom:0;max-height:82vh;max-height:82dvh;display:flex;flex-direction:column;background:#0e1512;border-radius:22px 22px 0 0;border-top:1px solid var(--line);animation:up .25s ease-out;max-width:720px;margin:0 auto}
 .sh-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}.sh-h b{font:800 22px "Barlow Condensed",sans-serif}
 .sh-x{width:44px;height:44px;border:0;border-radius:12px;background:var(--card2);color:var(--ink);font-size:18px}
 .sh-l{overflow-y:auto;padding:0 14px 24px;display:grid;gap:8px;grid-auto-rows:max-content;align-content:start;min-height:0}
@@ -541,6 +541,7 @@ const POS={GOL:['Goleiro',0,.004],ZAG:['Zagueiro',.035,.025],LD:['Lateral direit
 const POSV=['GOL','ZAG','LD','LE','VOL','MC','MEI','PD','PE','SA','ATA'];
 const Y0=2027,YN=2051;
 const $=s=>document.querySelector(s);const main=$('#main');
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.max(0,Math.min(+r||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
 const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(R()*a.length)];
 const club=n=>CLUBS.find(c=>c[0]===n);
 const crest=(n,c='cr',s=40)=>`<img class="${c}" src="${CRESTS[n]||''}" alt="${nm(n)}" width="${s}" height="${s}">`;
