@@ -479,6 +479,9 @@ input.t{background:rgba(255,255,255,.05);border:1px solid var(--line)}input.t:fo
 .hw-sts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.hw-st{background:rgba(255,255,255,.05);border-radius:12px;padding:8px 4px;text-align:center}.hw-st b{display:block;font:800 22px/1 "Barlow Condensed",sans-serif}.hw-st small{font-size:11px;color:var(--mute)}
 .hw-cls{display:grid;gap:6px;margin-top:6px}.hw-cl{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border-radius:12px;padding:7px 10px}.hw-cl b{display:block;font-size:15px}.hw-cl small{color:var(--mute);font-size:12.5px}
 .hw-tts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hw-tt{font-size:13px;background:rgba(244,196,48,.12);border:1px solid rgba(244,196,48,.3);border-radius:999px;padding:4px 10px}.hw-tt.aw{background:rgba(90,184,255,.12);border-color:rgba(90,184,255,.35)}
+.hw-tl{margin-top:6px;border-left:2px solid rgba(244,196,48,.35);margin-left:20px;padding-left:12px;display:grid;gap:2px}
+.hw-ty{display:flex;gap:8px;align-items:flex-start;padding:6px 0;position:relative}.hw-ty::before{content:"";position:absolute;left:-18px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #0e1512}
+.hw-yy{font:800 16px/22px "Barlow Condensed",sans-serif;color:var(--gold);min-width:38px}.hw-tc b{display:block;font-size:14.5px;line-height:1.2}.hw-tc small{color:var(--mute);font-size:12.5px}.hw-tw{display:block;font-size:12.5px;color:#ffe28a;margin-top:2px;line-height:1.35}
 </style>
 <script>/* contador de visitas (GoatCounter, sem cookies) — só conta no site publicado */
 if(/(^|\.)rumoalenda\.com\.br$|github\.io$/.test(location.hostname)){window.goatcounter={path:p=>location.host+p};const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://rumoalenda.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g)}
@@ -1886,10 +1889,7 @@ async function hofSend(auto){const b=$('#hwsend');if(!S||S.hofw||!b)return;const
  b.disabled=true;b.textContent=L3('Enviando...','Sending...','Enviando...');
  const bo=S.hist.reduce((q,h)=>q+(h.aw||[]).filter(a=>a==='Bola de Ouro').length,0);
  const F={n:{stringValue:String(e.n).slice(0,24)},nat:{stringValue:e.c},pos:{stringValue:e.p},g:{integerValue:String(e.g|0)},t:{integerValue:String(e.t|0)},bo:{integerValue:String(bo)},ovr:{integerValue:String(e.o|0)},clubs:{stringValue:String(e.cl).slice(0,40)},y:{stringValue:String(e.y)},pts:{integerValue:String(Math.round(e.s)|0)}};
- let car='';try{const D=window.__share,bc=Object.values(D.bc).sort((x,y)=>x.y[0]-y.y[0]);const gk=S.pos==='GOL';
-  const aw={};S.hist.forEach(h=>(h.aw||[]).forEach(t=>aw[t]=(aw[t]||0)+1));
-  const C={c:bc.slice(0,14).map(o=>{const ys=[...new Set(o.y)].sort((x,y)=>x-y),R=[];for(const v of ys){const l=R[R.length-1];if(l&&v===l[1]+1)l[1]=v;else R.push([v,v])}return [o.n,R.map(([x,y])=>x===y?''+x:x+'–'+y).join(', '),gk?o.cs:o.g,o.t]}),t:(D.ttS||[]).slice(0,10).map(([t,y])=>[t,y.length]),a:Object.entries(aw).sort((x,y)=>y[1]-x[1]).slice(0,5)};
-  car=JSON.stringify(C);while(car.length>2900&&C.c.length>3){C.c.pop();car=JSON.stringify(C)}}catch(x){}
+ let car='';try{car=JSON.stringify(buildCar(S.hist,S.pos==='GOL',2900))}catch(x){}
  if(car)F.car={stringValue:car};
  try{const post=()=>fetch(`${FBU}/hof?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:F})});let r=await post();if(r.status===403&&F.car){delete F.car;r=await post()}if(!r.ok)throw new Error(r.status);const j=await r.json();const id=j.name.split('/').pop();
   const M=hwMine();M.push(id);localStorage.setItem('rumo-hofw',JSON.stringify(M.slice(-30)));S.hofw=id;save();track('hall-enviado','Entrou no Hall da Fama');
@@ -1914,7 +1914,7 @@ function pollPop(){if(pollDone()||document.getElementById('poll')||!document.bod
  document.body.append(d);d.querySelectorAll('[data-poll]').forEach(b=>b.onclick=()=>pollVote(b.dataset.poll));
  d.querySelector('.pm-x').onclick=()=>{d.style.transition='opacity .2s';d.style.opacity='0';setTimeout(()=>d.remove(),220)}}
 let HWL=[];
-function hwCard(i){const e=HWL[i];if(!e)return;const gk=e.pos==='GOL';let C=null;try{C=e.car?JSON.parse(e.car):null}catch(x){}
+function hwCard(i){const e=HWL[i];if(!e)return;const gk=e.pos==='GOL';let C=null;try{C=e.car?JSON.parse(e.car):null}catch(x){}if(!C)C=hwLocal(e);
  const esc=v=>String(v).replace(/[<>&"]/g,'');const md=['🥇','🥈','🥉'];
  const st=(v,l)=>`<div class="hw-st"><b>${v}</b><small>${l}</small></div>`;
  const clubs=C&&C.c&&C.c.length?C.c.map(x=>{const [n,a,b,g,t]=x.length===4?[x[0],x[1],x[1],x[2],x[3]]:x;return x}).map(x=>x.length===4?[x[0],x[1],x[1],x[2],x[3]]:x).map(([n,a,b,g,t])=>`<div class="hw-cl">${crest(n,'',30)}<span><b>${esc(nm(n))}</b><small>${a===b?esc(a):a+'–'+b} · ${g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}${t?` · ${t} ${t===1?L3('título','title','título'):L3('títulos','titles','títulos')}`:''}</small></span></div>`).join(''):`<div class="hw-cl">${crest(e.clubs,'',30)}<span><b>${esc(nm(e.clubs))}</b><small>${L3('Clube principal','Main club','Club principal')}</small></span></div>`;
@@ -1926,11 +1926,25 @@ function hwCard(i){const e=HWL[i];if(!e)return;const gk=e.pos==='GOL';let C=null
  <p class="sect" style="margin-top:14px">${L3('CLUBES','CLUBS','CLUBES')}</p><div class="hw-cls">${clubs}</div>
  ${tits?`<p class="sect" style="margin-top:14px">${L3('TÍTULOS','TITLES','TÍTULOS')}</p><div class="hw-tts">${tits}</div>`:''}
  ${aws?`<p class="sect" style="margin-top:14px">${L3('PRÊMIOS','AWARDS','PREMIOS')}</p><div class="hw-tts">${aws}</div>`:''}
+ ${C&&C.s&&C.s.length?`<p class="sect" style="margin-top:14px">${L3('LINHA DO TEMPO','TIMELINE','LÍNEA DE TIEMPO')}</p><div class="hw-tl">${C.s.map(([y,ci,g,o,T])=>{const n=C.c[ci]?C.c[ci][0]:'';return `<div class="hw-ty"><span class="hw-yy">${y}</span>${n?crest(n,'',22):''}<span class="hw-tc"><b>${esc(nm(n))}</b><small>${g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):g===1?L3('gol','goal','gol'):L3('gols','goals','goles')}${o?' · OVR '+o:''}</small>${T&&T.length?`<span class="hw-tw">${T.map(t=>'🏆 '+esc(t)).join('<br>')}</span>`:''}</span></div>`}).join('')}</div>`:''}
  ${!C?`<p class="small mute" style="margin-top:12px">${L3('Carreira enviada antes da atualização: só o resumo está disponível.','Career sent before the update: only the summary is available.','Carrera enviada antes de la actualización: solo está el resumen.')}</p>`:''}`);
  const sh=document.querySelector('.sheet');sh.querySelector('#hwback').onclick=()=>hwBack();track('hall-carreira','Viu carreira no Hall da Fama')}
 function hwBack(){const T=L3('🌍 Hall da Fama mundial','🌍 World Hall of Fame','🌍 Salón de la Fama mundial');const mine=hwMine(),md=['🥇','🥈','🥉'];
  openSheet(T,`<div data-notr><div class="lg-t" id="hwl">${HWL.map((e,i)=>{const me=mine.includes(e.id),gk=e.pos==='GOL';return `<div class="lg-r hw-r ${me?'me':''}" data-hw="${i}" role="button" tabindex="0"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.clubs,'',34)}<span class="lg-n"><b>${FLAG[e.nat]?flag(e.nat,11)+' ':''}${String(e.n).replace(/[<>&]/g,'')}${me?` <i>${L3('você','you','tú')}</i>`:''}</b><small>${hwLv(e.pts)} · ${e.t} ${e.t===1?L3('título','title','título'):L3('títulos','titles','títulos')} · ${e.g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}</small></span><span class="lg-s">${e.pts}<small>pts</small></span></div>`}).join('')}</div></div>`);
  document.querySelectorAll('.sheet [data-hw]').forEach(r=>r.onclick=()=>hwCard(+r.dataset.hw))}
+function buildCar(H,gk,max){const bc={},aw={},tt={};
+ H.forEach(h=>{const o=bc[h.club]??={n:h.club,y:[],g:0,t:0};o.y.push(h.y);o.g+=(gk?h.cs:h.g)||0;o.t+=clubT(h).length;(h.aw||[]).forEach(t=>aw[t]=(aw[t]||0)+1);(h.titles||[]).forEach(t=>tt[t]=(tt[t]||0)+1)});
+ const cl=Object.values(bc).sort((x,y)=>x.y[0]-y.y[0]),ci={};cl.forEach((o,i)=>ci[o.n]=i);
+ const C={c:cl.slice(0,14).map(o=>{const ys=[...new Set(o.y)].sort((x,y)=>x-y),R=[];for(const v of ys){const l=R[R.length-1];if(l&&v===l[1]+1)l[1]=v;else R.push([v,v])}return [o.n,R.map(([x,y])=>x===y?''+x:x+'–'+y).join(', '),o.g,o.t]}),
+  t:Object.entries(tt).sort((x,y)=>y[1]-x[1]).slice(0,12),a:Object.entries(aw).sort((x,y)=>y[1]-x[1]).slice(0,6),
+  s:H.map(h=>[h.y,ci[h.club]??-1,(gk?h.cs:h.g)||0,h.o1||0,(h.titles||[]).slice(0,4)])};
+ let js=JSON.stringify(C);
+ if(js.length>max){C.s.forEach(x=>x[4]=x[4].slice(0,1));js=JSON.stringify(C)}
+ if(js.length>max){C.s.forEach(x=>x[4]=[]);js=JSON.stringify(C)}
+ if(js.length>max){delete C.s;js=JSON.stringify(C)}
+ while(js.length>max&&C.c.length>3){C.c.pop();js=JSON.stringify(C)}
+ return C}
+function hwLocal(e){try{const A=arch();const x=A.find(a=>a.S&&a.S.name===e.n&&a.S.hist&&a.S.hist.length&&(a.S.hist[0].y+'-'+a.S.hist[a.S.hist.length-1].y)===e.y);return x?buildCar(x.S.hist,x.S.pos==='GOL',99999):null}catch(z){return null}}
 }
 </script>
 </body>
