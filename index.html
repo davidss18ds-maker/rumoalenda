@@ -465,6 +465,7 @@ input.t{background:rgba(255,255,255,.05);border:1px solid var(--line)}input.t:fo
 .spon{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px dashed rgba(244,196,48,.55);background:linear-gradient(140deg,rgba(244,196,48,.1),rgba(244,196,48,.02));margin-top:12px}.spon-i{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(244,196,48,.15);flex:none}.spon-t{flex:1;min-width:0;display:grid;gap:2px}.spon-t small{font-size:11px;letter-spacing:.08em;color:#f4c430;font-weight:700}.spon-t b{font-size:16px}.spon-t em{font-style:normal;font-size:13px;color:var(--mute)}.spon>i{font-style:normal;color:#f4c430;font-size:22px}
 .dev-s{margin-top:10px;font-size:14px;color:var(--mute)}.dev-s a{color:var(--acc);font-weight:700;text-decoration:none}
 @media(max-width:480px){.top .brand-t{display:none!important}.top{gap:8px!important}.mus{gap:6px!important;margin-right:0!important;min-width:0;flex-shrink:1}#mbtn{max-width:150px;min-width:0}.top>*{flex-shrink:0}.top .mus{flex-shrink:1}#restart{white-space:nowrap}.cfg{margin-left:0!important;flex:none;width:38px;justify-content:center}#mnext{flex:none}body:not([data-scr="home"]) #mbtn span{display:none}body:not([data-scr="home"]) #mbtn{padding:0 10px}}
+.injs .inj-ic{font-size:40px;line-height:1}.injs .inj-k{font:700 12.5px Barlow,sans-serif;letter-spacing:.08em;color:var(--red);margin-top:6px}.injs .sh-box{border-top:2px solid rgba(255,107,107,.6)}
 </style>
 <script>/* contador de visitas (GoatCounter, sem cookies) — só conta no site publicado */
 if(/(^|\.)rumoalenda\.com\.br$|github\.io$/.test(location.hostname)){window.goatcounter={path:p=>location.host+p};const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://rumoalenda.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g)}
@@ -1122,12 +1123,12 @@ function hub(){nav('hub');$('#restart').hidden=false;if(S.over)return summary();
  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.c.split(':').map(Number);const e=S.ev[k];if(e.r)return;const E=EVF(e.id);const fx=E.o[i][2]();addInd(e.id,i);e.r={txt:fx.txt,d:applyFx(fx)};save();if(fx.move||fx.neg||fx.pos){hub();return}
   const box=b.closest('.evi');box.querySelector('.choices').outerHTML=`<div class="res pop">${e.r.txt}${e.r.d?`<span class="delta ${e.r.d>0?'up':'dn'}">${e.r.d>0?'+':''}${e.r.d} OVR</span>`:''}</div>`;
   const hc=document.querySelector('.hubtop');if(hc)hc.outerHTML=pcard()});
- const play=()=>{S.phase='events';autoEv();simSeason();afterSeason();save();hub();setTimeout(()=>document.getElementById('res')?.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ const play=()=>{S.phase='events';autoEv();injGate(()=>{simSeason();afterSeason();save();hub();setTimeout(()=>document.getElementById('res')?.scrollIntoView({behavior:'smooth',block:'start'}),60)})};
  if($('#cyes'))$('#cyes').onclick=()=>{const m=S.mid;if(R()<.6+(S.agent?.15:0)){m.neg=true;m.cons=false;m.res=`O ${nm(m.n)} vai fazer uma proposta na janela de ${m.mo}`}else{m.cons=false;m.res=`O ${nm(m.n)} desistiu da negociação`}save();hub()};
  if($('#cno'))$('#cno').onclick=()=>{S.mid.cons=false;S.mid.res='Você recusou conversar. O clube gostou da lealdade.';S.mor=cl(S.mor+3,0,100);save();hub()};
  if($('#macc'))$('#macc').onclick=()=>{midSign();toast(`Negócio fechado com o ${nm(S.club)}!`);play()};
  if($('#mrej'))$('#mrej').onclick=()=>{S.mid.done=1;play()};
- if($('#sim'))$('#sim').onclick=()=>{if(S.mid&&S.mid.neg&&!S.mid.done){autoEv();S.phase='mid';save();hub();return}autoEv();simSeason();afterSeason();save();hub();setTimeout(()=>document.getElementById('res')?.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ if($('#sim'))$('#sim').onclick=()=>{if(S.mid&&S.mid.neg&&!S.mid.done){autoEv();S.phase='mid';save();hub();return}autoEv();injGate(()=>{simSeason();afterSeason();save();hub();setTimeout(()=>document.getElementById('res')?.scrollIntoView({behavior:'smooth',block:'start'}),60)})};
  main.querySelectorAll('[data-auto]').forEach(b=>b.onclick=()=>autoRun(+b.dataset.auto));
  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>choose(+b.dataset.o));
  main.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const f=S.offers[+b.dataset.up];f.up=(f.up||0)+1;
@@ -1216,7 +1217,7 @@ function simSeason(){
  const ageF=S.age>=36?.9:1;
  let share=S.ban?0:cl((ro[2]+S.bonus+(S.mor-60)/400)*ageF,.04,.95);
  const mf={'Titular absoluto':1,'Titular':.93,'Rotação':.66,'Rotação / Sub-20':.66,'Reserva':.45,'Sub-20':.45}[ro[0]];
- let inj=0;if(R()<cl(.13+S.inj+(S.age>=32?.08:0),0,.8))inj=ri(8,35)/100;
+ let inj=0;if(R()<cl(.13+S.inj+(S.age>=32?.08:0),0,.8))inj=ri(8,35)/100;if(S.finj!=null){inj=S.finj;S.finj=null}
  const lang=LNG(cc)!==LNG(S.nat);if(S.adY===S.year&&!S.lang){share*=lang?.78:.9}
  if(cc!==S.nat)S.away=(S.away||0)+1;else S.away=0;
  const eff=r+share*(S.ovr-r)*.3+(S.mor-60)/40;
@@ -1839,6 +1840,26 @@ ligaFromHash();addEventListener('hashchange',ligaFromHash);
 (function(){if(new Date()>new Date(2027,0,2))return;const d=document.createElement('div');d.className='alrt';d.innerHTML=`<span>⚠️ O jogo pode sair do ar no dia <b>01/01/2027</b>. Quer que continue? Apoie no PIX por apenas <b>R$⁠ 3,99</b>.</span><button id="alrtb">Apoiar</button>`;document.body.append(d);document.body.classList.add('has-alrt');
  d.querySelector('#alrtb').onclick=()=>{track('botao-apoiar','Apertou Apoiar no aviso fixo');const ok=()=>{toast('PIX de R$⁠ 3,99 copiado! Cole no app do banco em Pix Copia e Cola');d.remove();document.body.classList.remove('has-alrt')};
   const fb=()=>{const t=document.createElement('textarea');t.value=PIXCC;document.body.append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Não deu para copiar')}t.remove()};navigator.clipboard?navigator.clipboard.writeText(PIXCC).then(ok,fb):fb()}})();
+/* ---------- lesão séria: decisão do jogador ---------- */
+const L3=(p,e,s)=>LANG==='en'?e:LANG==='es'?s:p;
+const INJT=[['Ruptura no ligamento do joelho','Knee ligament tear','Rotura de ligamento de rodilla',.5],['Lesão grave na coxa','Serious thigh injury','Lesión grave en el muslo',.34],['Fratura no pé','Broken foot','Fractura en el pie',.4],['Lesão no tendão de Aquiles','Achilles tendon injury','Lesión en el tendón de Aquiles',.46],['Lesão no ombro','Shoulder injury','Lesión en el hombro',.3]];
+function injGate(cont){
+ if(!S||S.ban||S.over){cont();return}
+ const p=cl(.07+(S.inj||0)*.6+(S.age>=30?.05:0)+(S.age>=34?.04:0),.04,.35);
+ if(R()>=p){cont();return}
+ const t=pick(INJT),base=t[3]+ri(-4,6)/100,mo=Math.max(2,Math.round(base*10));
+ const d=document.createElement('div');d.className='sheet injs';d.setAttribute('data-notr','');
+ d.innerHTML=`<div class="sh-bg"></div><div class="sh-box" role="dialog" aria-label="${L3('Lesão séria','Serious injury','Lesión grave')}"><div class="sh-l" style="padding:20px 18px 26px">
+ <div class="inj-ic">🚑</div><p class="inj-k">${L3('LESÃO SÉRIA','SERIOUS INJURY','LESIÓN GRAVE')} · ${S.year}</p><h2 style="margin:2px 0 6px">${L3(t[0],t[1],t[2])}</h2>
+ <p class="mute">${L3(`Os médicos estimam cerca de ${mo} meses fora. Como você quer se recuperar?`,`Doctors estimate about ${mo} months out. How do you want to recover?`,`Los médicos estiman unos ${mo} meses fuera. ¿Cómo quieres recuperarte?`)}</p>
+ <div class="choices"><button data-inj="0">⚡ ${L3('Voltar o quanto antes','Come back as soon as possible','Volver cuanto antes')}<small>${L3('Perde menos jogos, mas pode piorar','Miss fewer games, but it may get worse','Pierdes menos partidos, pero puede empeorar')}</small></button>
+ <button data-inj="1">🩺 ${L3('Tratar com calma','Take your time','Recuperarse con calma')}<small>${L3('Fica mais tempo fora, mas volta inteiro','Out longer, but back at 100%','Más tiempo fuera, pero vuelves al 100%')}</small></button></div></div></div>`;
+ document.body.append(d);document.body.style.overflow='hidden';
+ d.querySelectorAll('[data-inj]').forEach(b=>b.onclick=()=>{d.remove();document.body.style.overflow='';let msg;
+  if(b.dataset.inj==='0'){if(R()<.55){S.finj=cl(base*.4,.1,.25);S.mor=cl(S.mor+4,0,100);msg=L3('Voltou antes do previsto e deu certo! 💪','Came back early and it worked! 💪','¡Volviste antes de lo previsto y salió bien! 💪')}
+   else{S.finj=cl(base+.2,.5,.75);S.ovr=cl(S.ovr-2,40,99);msg=L3('Forçou a volta e a lesão piorou. −2 de overall','Rushed back and the injury got worse. −2 overall','Forzaste la vuelta y la lesión empeoró. −2 de media')}}
+  else{S.finj=base;S.mor=cl(S.mor+1,0,100);msg=L3('Recuperação completa, sem sequelas','Full recovery, no after-effects','Recuperación completa, sin secuelas')}
+  track('lesao-'+(b.dataset.inj==='0'?'voltar':'calma'),'Lesão séria');cont();setTimeout(()=>toast(msg),120)})}
 }
 </script>
 </body>
