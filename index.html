@@ -445,10 +445,18 @@ input.t{background:rgba(255,255,255,.05);border:1px solid var(--line)}input.t:fo
 .ft-back{display:block;text-align:left}
 .w-tt{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}.w-gn{margin:6px 0 4px;font:800 15px 'Barlow Condensed',sans-serif;color:var(--acc);letter-spacing:.04em}.w-n>span{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px}.w-n>span em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.w-n>span:last-child{justify-content:flex-end}.w-n>span{color:var(--mute)}.w-n>span.w{font-weight:700;color:var(--ink)}
 .pixe{display:flex;gap:12px;align-items:flex-start;margin-top:18px}.pixe .pix-i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,90,120,.14);color:#ff6b8a}.pixe .pix-i svg{width:18px;height:18px}.pixe b{font-size:15px}.pixe p{margin:4px 0 10px;color:var(--mute);font-size:13px;line-height:1.45}
+.lg-card{margin-top:18px}.lg-card p{margin:6px 0 0}.lg-t{display:grid;gap:8px;margin-top:10px}.lg-r{display:grid;grid-template-columns:34px 34px minmax(0,1fr) auto 28px;align-items:center;gap:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.lg-r.me{border-color:var(--acc)}
+.lg-p{font:800 18px 'Barlow Condensed',sans-serif;text-align:center}.lg-n{min-width:0}.lg-n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.lg-n i{font-style:normal;font-size:11px;color:#0d1600;background:var(--acc);border-radius:6px;padding:1px 5px;margin-left:4px}.lg-n small{color:var(--mute);font-size:12px}
+.lg-s{font:800 22px 'Barlow Condensed',sans-serif;color:var(--acc);text-align:right}.lg-s small{font-size:11px;color:var(--mute);margin-left:2px}.lg-x{background:none;border:0;color:var(--mute);font-size:14px;padding:4px}
+.lg-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lg-add .t{font-size:16px;min-width:0}.lg-add .btn{font-size:16px;padding:0 16px}
+.vd-w{padding:10px 0}.vd-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}.vd-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}.vd-v{width:100%;max-height:62vh;border-radius:16px;background:#000;display:block}
+.pix-s2{display:block;margin-top:6px;color:var(--mute);font-size:12px}
+.alrt{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:14px;background:#2a1606;border:1px solid #ff9f1a;color:#ffe3bf;font:600 13px/1.3 Barlow,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}.alrt span{flex:1;min-width:0}.alrt b{color:#ffb84d}
+.alrt button{flex:none;border:0;border-radius:10px;background:#ff9f1a;color:#1a0d00;font:800 14px Barlow,sans-serif;padding:9px 14px;cursor:pointer}body.has-alrt{padding-bottom:84px}body.has-alrt .toast{bottom:96px}
 </style>
 <script>/* contador de visitas (GoatCounter, sem cookies) — só conta no site publicado */
 if(/(^|\.)rumoalenda\.com\.br$|github\.io$/.test(location.hostname)){window.goatcounter={path:p=>location.host+p};const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://rumoalenda.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g)}
-const tslug=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PIXCC='00020126450014br.gov.bcb.pix0123davids.s18.ds@gmail.com52040000530398654043.995802BR5912DAVID SANTOS6009SAO PAULO62070503***6304F184';
 function track(ev,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,title:title||ev,event:true})}catch(e){}}
 </script>
 </head>
@@ -568,7 +576,7 @@ const save=()=>{try{localStorage.setItem('rumo-lenda',JSON.stringify(S))}catch(e
 const load=()=>{try{return JSON.parse(localStorage.getItem('rumo-lenda'))}catch(e){return null}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)};
 const go=html=>{main.innerHTML=`<section class="screen">${html}</section>`;scrollTo({top:0})};
-$('#restart').onclick=()=>{if(S&&!S.over&&S.hist)track('carreira-abandonada','Nova carreira no meio · temporada '+S.hist.length);S=null;try{localStorage.removeItem('rumo-lenda')}catch(e){}create()};
+$('#restart').onclick=()=>{S=null;try{localStorage.removeItem('rumo-lenda')}catch(e){}create()};
 
 /* ---------- telas iniciais ---------- */
 const NAMES={BRA:['Davi Santos','Gabriel Lima','Lucas Rocha','Pedro Alves','Enzo Ribeiro','Matheus Costa','Caio Moreira','Vinícius Prado'],ARG:['Thiago Fernández','Lautaro Gómez','Santiago Díaz','Julián Romero','Mateo Sosa','Bruno Aguirre'],COL:['Andrés Valencia','Camilo Restrepo','Jhon Arango','Sebastián Ríos','Mateo Zapata'],CHI:['Matías Fuentes','Diego Muñoz','Ignacio Rojas','Benjamín Soto','Tomás Pizarro'],MEX:['Diego Hernández','Luis Ramírez','Emiliano Torres','Santiago Castillo','Iker Navarro'],URU:['Facundo Pereira','Agustín Rodríguez','Nicolás Suárez','Federico Cabrera'],PAR:['Diego Benítez','Óscar Cardozo','Miguel Ayala','Julio Giménez'],PER:['Renato Quispe','Gianluca Flores','Christian Mendoza','André Vargas'],ECU:['Kendry Caicedo','Moisés Estupiñán','Jhegson Plata','Piero Mena'],BOL:['Luis Justiniano','Carlos Vaca','Ramiro Saavedra','Diego Mamani'],VEN:['Yeferson Rondón','Jefferson Soteldo','Salomón Machís','Darwin Rincón'],ENG:['Oliver Bennett','Harry Collins','George Walsh','Charlie Hughes','Alfie Turner'],ESP:['Pablo Navarro','Hugo Serrano','Álvaro Ibáñez','Marcos Vidal'],FRA:['Lucas Moreau','Hugo Lefèvre','Théo Girard','Nathan Roussel'],GER:['Leon Becker','Finn Hartmann','Jonas Krüger','Luca Wagner'],ITA:['Lorenzo Ferri','Matteo Galli','Andrea Conti','Tommaso Rinaldi'],POR:['Rodrigo Matos','Tiago Correia','Diogo Paiva','Gonçalo Brito'],NED:['Daan Visser','Sem de Graaf','Lars Mulder','Jesse Bakker'],BEL:['Arthur Peeters','Louis Maes','Victor Claes','Jules Wouters'],TUR:['Emir Yıldız','Kerem Aydın','Arda Kaya','Yusuf Demir']};
@@ -593,16 +601,16 @@ function home(){nav('home');$('#restart').hidden=true;const sv=load(),H=hof().sl
  const mq=(l,cls)=>`<div class="mq ${cls}"><div>${l.concat(l).map(n=>crest(n,'cr',44)).join('')}</div></div>`;
  const cont=sv&&!sv.over&&sv.club;
  go(`<div class="cover"><img src="${COVER}" alt="Rumo à Lenda" width="1200" height="494"></div><div class="st-txt2"><h1 class="sr">Rumo à Lenda</h1><p>Sua carreira. Suas escolhas. Sua lenda.</p></div>
- <div class="stack" style="margin-top:18px">${cont?`<button class="btn w" id="cont"><span>Continuar carreira</span><small>${sv.name} · ${sv.age} anos · ${nm(sv.club)} · ${sv.year}</small></button>`:''}<button class="btn w ${cont?'sec':''}" id="new">Criar jogador</button></div>
+ <div class="stack" style="margin-top:18px">${cont?`<button class="btn w" id="cont"><span>Continuar carreira</span><small>${sv.name} · ${sv.age} anos · ${nm(sv.club)} · ${sv.year}</small></button>`:''}<button class="btn w ${cont?'sec':''}" id="new">Criar jogador</button><button class="btn sec w" id="liga">🏆 Liga dos amigos${ligaGet().length?` · ${ligaGet().length} ${ligaGet().length>1?'carreiras':'carreira'}`:''}</button></div>
  <div class="mqs">${mq(row1,'l')}${mq(row2,'r')}</div>
  <div class="feat"><div class="ft-st"><b>${CLUBS.length}</b><span>clubes</span></div><button data-ft="l"><b>${new Set(CLUBS.map(c=>c[1])).size}</b><span>ligas</span><i>›</i></button><button data-ft="k"><b>${new Set(CLUBS.map(c=>c[1]==='AUS'?'OC':CO[c[1]][1])).size}</b><span>continentes</span><i>›</i></button></div>
  ${H.length?`<p class="sect">HISTÓRICO DE JOGADORES <small class="mute" style="font-weight:500;letter-spacing:0">· últimas ${H.length} carreira${H.length>1?'s':''}</small></p><div class="hj">${H.map((h,i)=>`<button class="hj-c" ${h.id&&arch().some(x=>x.id===h.id)?`data-view="${h.id}"`:'data-old="1"'}>${crest(h.club,'',44)}<div class="hj-b"><div class="hj-t"><b>${h.name}</b><span class="mute">#${h.num} · ${h.pos}</span>${i===0?'<i class="ktag k-p">última</i>':''}</div>
   <small>${h.nat&&FLAG[h.nat]?`<svg class="flag" viewBox="0 0 30 20" width="15" height="10">${FLAG[h.nat]}</svg> `:''}${h.y0?`${h.y0}–${h.y1} · `:''}<span class="hj-lv">${h.lv}</span>${h.mode&&h.mode!=='cla'?` · ${MODES[h.mode][2]} ${MODES[h.mode][0]}`:''}</small>
   <div class="hj-n">${h.j!=null?`<span><b>${h.j}</b>jogos</span>`:''}<span><b>${h.gk?h.cs:h.g}</b>${h.gk?'sem sofrer':'gols'}</span>${h.a!=null?`<span><b>${h.a}</b>assist.</span>`:''}<span><b>${h.t}</b>${h.t===1?'título':'títulos'}</span><span><b>${h.peak}</b>OVR máx</span></div>
   ${h.clubs?`<div class="hj-cl">${h.clubs.map(n=>crest(n,'',20)).join('')}</div>`:''}${h.id&&arch().some(x=>x.id===h.id)?'<span class="hj-go">Ver carreira completa ›</span>':''}</div></button>`).join('')}</div>`:''}
- <details class="dev pix"><summary><span class="pix-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3.2C14 6.1 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></span><span><small>Apoie o jogo</small><b>Colabore com o Rumo à Lenda</b></span><i aria-hidden="true">›</i></summary><div class="dev-b"><p>O <b>Rumo à Lenda</b> é gratuito e sem anúncios. Se você curtiu o jogo e quiser ajudar a mantê-lo no ar, qualquer valor faz diferença. A sua contribuição ajuda a pagar o domínio e a trazer novos clubes, escudos e novidades.</p><div class="pix-k"><small>Chave PIX (e-mail)</small><b id="pixkey">davids.s18.ds@gmail.com</b><button class="btn w" id="pixcp">Copiar chave PIX</button></div><p class="pix-s">No app do seu banco: <b>Pix → Pagar com chave → E-mail</b>, cole a chave e escolha o valor.</p><p>Muito obrigado por fazer parte dessa história! ❤️</p></div></details>
+ <details class="dev pix"><summary><span class="pix-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3.2C14 6.1 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></span><span><small>Apoie o jogo</small><b>Colabore com o Rumo à Lenda</b></span><i aria-hidden="true">›</i></summary><div class="dev-b"><p>O <b>Rumo à Lenda</b> é gratuito e sem anúncios. Se você curtiu o jogo e quiser ajudar a mantê-lo no ar, contribua com apenas <b>R$ 3,99</b>. A sua contribuição ajuda a pagar o domínio e a trazer novos clubes, escudos e novidades.</p><div class="pix-k"><small>PIX copia e cola</small><b id="pixkey">R$ 3,99</b><button class="btn w" id="pixcp">Copiar PIX de R$ 3,99</button></div><p class="pix-s">No app do seu banco: <b>Pix → Pix Copia e Cola</b>, cole o código e confirme. O valor de R$ 3,99 já vem preenchido.</p><p>Muito obrigado por fazer parte dessa história! ❤️</p></div></details>
  <details class="dev"><summary><span class="dev-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v3.5a2.5 2.5 0 0 1-4.4 1.6L15 15H9l-1.6 2.1A2.5 2.5 0 0 1 3 15.5V12a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11v3M6.5 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span><small>Sobre o criador</small><b>Criado por David Santos</b></span><i aria-hidden="true">›</i></summary><div class="dev-b"><div class="dev-h"><div><b>David Santos</b><small>Idealizador e desenvolvedor</small></div></div><p><b>Rumo à Lenda</b> é um simulador de carreira de futebol desenvolvido para dispositivos móveis. Cada carreira acompanha uma trajetória completa, dos 16 aos 40 anos, com decisões sobre contratos, transferências e momentos importantes da carreira.</p><p>O projeto foi idealizado e desenvolvido por David Santos, com foco em realismo, simplicidade e em uma experiência diferente a cada nova carreira.</p><p class="dev-f">© 2026 David Santos · Rumo à Lenda</p></div></details>`);
- $('#new').onclick=create;main.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{track('home-'+(b.dataset.ft==='l'?'ligas':'continentes'),'Abriu '+(b.dataset.ft==='l'?'ligas':'continentes')+' na tela inicial');featSheet(b.dataset.ft)});if($('#pixcp'))$('#pixcp').onclick=()=>{track('pix-copiado','Chave PIX copiada');const k=$('#pixkey').textContent;const ok=()=>{toast('Chave PIX copiada!');$('#pixcp').textContent='Copiada ✓';setTimeout(()=>{const x=$('#pixcp');if(x)x.textContent='Copiar chave PIX'},2000)};const fb=()=>{const t=document.createElement('textarea');t.value=k;document.body.append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Copie a chave manualmente')}t.remove()};navigator.clipboard?navigator.clipboard.writeText(k).then(ok,fb):fb()};main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewCareer(+b.dataset.view));main.querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>toast('Carreira antiga: os detalhes completos só ficam salvos a partir de agora'));if($('#cont'))$('#cont').onclick=()=>{track('carreira-continuada','Voltou e continuou a carreira');S=sv;S.ach??=[];S.cr??={};CLUBS.forEach(c=>{if(S.cr[c[0]]==null)S.cr[c[0]]=c[2]});hub()}}
+ $('#new').onclick=create;$('#liga').onclick=ligaSheet;{const dv=main.querySelector('details.dev:not(.pix)');if(dv)dv.addEventListener('toggle',()=>{if(dv.open)track('bio-aberta','Abriu a bio do criador')})}main.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>featSheet(b.dataset.ft));if($('#pixcp'))$('#pixcp').onclick=()=>{track('pix-copiado','PIX de R$ 3,99 copiado');const k=PIXCC;const ok=()=>{toast('PIX copiado! Cole no app do banco em Pix Copia e Cola');$('#pixcp').textContent='Copiado ✓';setTimeout(()=>{const x=$('#pixcp');if(x)x.textContent='Copiar PIX de R$ 3,99'},2500)};const fb=()=>{const t=document.createElement('textarea');t.value=k;document.body.append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Copie a chave manualmente')}t.remove()};navigator.clipboard?navigator.clipboard.writeText(k).then(ok,fb):fb()};main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewCareer(+b.dataset.view));main.querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>toast('Carreira antiga: os detalhes completos só ficam salvos a partir de agora'));if($('#cont'))$('#cont').onclick=()=>{S=sv;S.ach??=[];S.cr??={};CLUBS.forEach(c=>{if(S.cr[c[0]]==null)S.cr[c[0]]=c[2]});hub()}}
 const MODES={cla:['Clássico','Começa num clube pequeno e vai subindo.','⚽'],raiz:['Raiz','Sai da várzea para um time modesto. Cresce mais rápido.','🔥'],estrela:['Estrela','Joia de um gigante. Mais talento, menos espaço.','⭐'],gol:['Goleiro','Só no gol. Joga em alto nível até mais tarde.','🧤']};
 const ORI=[['Escolinha do bairro','Começa em clube menor, joga mais'],['Peneira de clube grande','Clubes fortes, mais concorrência'],['Projeto social','Mais moral e garra, menos vitrine']];
 const AGS=[['Sozinho','Sem ajuda nem atrito'],['O pai','Abre portas cedo, pode atrapalhar depois'],['Empresário','Melhores propostas, cobra 10% do salário']];
@@ -656,7 +664,7 @@ ${sn?`<text x="70" y="44" text-anchor="middle" font-family="Barlow Condensed, sa
  main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const old=mode;mode=b.dataset.mode;main.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
   if(mode==='gol')setPos('GOL');else if(old==='gol')setPos('ATA');main.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('off',mode==='gol'&&x.dataset.p!=='GOL'))});
  $('#go').onclick=()=>{const typed=$('#pn').value.trim(),name=typed||pick(NAMES[nat]);const num=cl(parseInt($('#pnum').value)||10,1,99);lastPre={mode,nat,uf,pos,name:typed,num,sel:{...sel}};
-  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);track('posicao-'+tslug(pos),'Posição: '+POS[pos][0]);track('pais-'+tslug(nat),'País: '+CO[nat][0]);track('modo-'+tslug(MODES[mode][0]),'Modo: '+MODES[mode][0]);S={mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:74+ri(0,8)+ri(0,8),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
+  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:74+ri(0,8)+ri(0,8),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
   if(sel.ori===1){S.pot+=2;S.fame=3}if(sel.ori===2){S.pot-=1;S.mor=72}if(sel.edu===1){S.pot-=1}if(sel.edu===0){S.ovr=57}
   if(mode==='raiz'){S.ovr-=4;S.pot+=4;S.fame=0;S.mor=Math.max(S.mor,70)}
   if(mode==='estrela'){S.ovr+=4;S.pot+=4;S.fame=18}
@@ -966,7 +974,7 @@ function wSheet(title,body){openSheet(title,`${WB.length>1?'<button class="ft-ba
  sh.querySelectorAll('[data-wy]').forEach(b=>b.onclick=()=>wGo(()=>worldSheet(+b.dataset.wy)));
  sh.querySelectorAll('[data-wn]').forEach(b=>b.onclick=()=>{const [y,k]=b.dataset.wn.split(':').map(Number);wGo(()=>natSheet(y,k))});
  sh.querySelectorAll('[data-we]').forEach(b=>b.onclick=()=>{const [y,k]=b.dataset.we.split(':').map(Number);wGo(()=>estSheet(y,k))})}
-function openWorld(y){track('tabelas-abertas','Abriu tabelas e copas');WB.length=0;wGo(()=>worldSheet(y))}
+function openWorld(y){WB.length=0;wGo(()=>worldSheet(y))}
 function worldSheet(y){const rec=wHist().find(h=>h.y===y),W=worldOf(rec);if(!W){toast('Sem tabelas desta temporada');return}
  const me=W.me,myCC=me>=0?CLUBS[me][1]:'';
  const Lord=W.leagues.map((L,k)=>[L,k]).sort((a,b)=>(b[0].cc===myCC)-(a[0].cc===myCC)||0);
@@ -1028,7 +1036,7 @@ function hub(){nav('hub');$('#restart').hidden=false;if(S.over)return summary();
  if($('#macc'))$('#macc').onclick=()=>{midSign();toast(`Negócio fechado com o ${nm(S.club)}!`);play()};
  if($('#mrej'))$('#mrej').onclick=()=>{S.mid.done=1;play()};
  if($('#sim'))$('#sim').onclick=()=>{if(S.mid&&S.mid.neg&&!S.mid.done){autoEv();S.phase='mid';save();hub();return}autoEv();simSeason();afterSeason();save();hub();setTimeout(()=>document.getElementById('res')?.scrollIntoView({behavior:'smooth',block:'start'}),60)};
- main.querySelectorAll('[data-auto]').forEach(b=>b.onclick=()=>{track(b.dataset.auto==='5'?'simular-5-anos':'simular-ate-o-fim',b.dataset.auto==='5'?'Simular 5 anos':'Simular até o fim');autoRun(+b.dataset.auto)});
+ main.querySelectorAll('[data-auto]').forEach(b=>b.onclick=()=>autoRun(+b.dataset.auto));
  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>choose(+b.dataset.o));
  main.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const f=S.offers[+b.dataset.up];f.up=(f.up||0)+1;
   const ok2=R()<(f.duel?.85:.6)+(S.agent?.1:0)-(f.up>1?.15:0);
@@ -1049,7 +1057,7 @@ function autoRun(n){const y0=S.year;for(let k=0;k<n&&!S.over;k++){autoEv();if(S.
  save();hub();toast(`${S.year-y0+1} temporada${S.year-y0?'s':''} simulada${S.year-y0?'s':''}`)}
 /* conquistas */
 const ACH=[['g100','100 gols','Marque 100 gols na carreira',T=>T.g>=100],['g300','300 gols','Marque 300 gols',T=>T.g>=300],['cs100','Paredão','100 jogos sem sofrer gol',T=>T.cs>=100],['a100','Garçom','100 assistências',T=>T.a>=100],['j500','Incansável','500 jogos na carreira',T=>T.j>=500],['t10','Colecionador','10 títulos',T=>T.t>=10],['tri','Temporada mágica','3 títulos na mesma temporada',()=>S.hist.some(h=>h.titles.length>=3)],['cont','Rei do continente','Ganhe a Libertadores ou a Champions',()=>S.hist.some(h=>h.titles.some(t=>/Libertadores|Champions League/.test(t)))],['mund','Campeão do mundo','Ganhe o Mundial ou a Intercontinental',()=>S.hist.some(h=>h.titles.some(t=>t==='Mundial de Clubes'||t==='Copa Intercontinental'))],['copa','A taça do mundo','Ganhe a Copa do Mundo',()=>S.hist.some(h=>h.titles.includes('Copa do Mundo'))],['bola','Melhor do planeta','Ganhe a Bola de Ouro',()=>S.hist.some(h=>h.aw.includes('Bola de Ouro'))],['o90','Classe mundial','Chegue a 90 de overall',()=>S.hist.some(h=>h.o1>=90)],['teen','Joia rara','Overall 75 antes dos 20 anos',()=>S.hist.some(h=>h.age<20&&h.o1>=75)],['nom','Rodou o mundo','Jogue em clubes de 4 países',()=>new Set(S.clubs.map(n=>club(n)[1])).size>=4],['band','Bandeira do clube','8 temporadas no mesmo clube',()=>Object.values(S.hist.reduce((m,h)=>(m[h.club]=(m[h.club]||0)+1,m),{})).some(v=>v>=8)],['sel','Centenário','100 jogos pela seleção',T=>T.nj>=100]];
-function afterSeason(){const T=totals();const nH=S.hist.length;if([1,3,5,10,15,20].includes(nH))track('temporadas-'+String(nH).padStart(2,'0'),nH+' temporada'+(nH>1?'s':'')+' jogada'+(nH>1?'s':''));if(nH===1&&S.hist[0])track('clube-inicial-'+tslug(S.hist[0].club),'Primeiro clube: '+S.hist[0].club);const nw=ACH.filter(a=>!S.ach.includes(a[0])&&a[3](T));nw.forEach(a=>S.ach.push(a[0]));if(nw.length)setTimeout(()=>toast(`Conquista: ${nw.map(a=>a[1]).join(', ')}`),400)}
+function afterSeason(){const T=totals();const nw=ACH.filter(a=>!S.ach.includes(a[0])&&a[3](T));nw.forEach(a=>S.ach.push(a[0]));if(nw.length)setTimeout(()=>toast(`Conquista: ${nw.map(a=>a[1]).join(', ')}`),400)}
 
 /* ---------- simulação ---------- */
 const LNG=c=>({BRA:'pt',POR:'pt',ARG:'es',URU:'es',PAR:'es',COL:'es',CHI:'es',PER:'es',ECU:'es',BOL:'es',MEX:'es',ESP:'es',ENG:'en',SCO:'en',USA:'en',CAN:'en',ITA:'it',FRA:'fr',GER:'de',AUT:'de',SUI:'de'}[c]||c);
@@ -1289,7 +1297,7 @@ function sign(i){
  if(S.parent){tx(S.year+1,S.club,S.parent,0,'Volta de empréstimo');S.club=S.parent;S.parent=null}
  if(S.year+1>S.cEnd){S.cEnd=S.year+S.renew.yrs;S.sal=S.renew.sal;tx(S.year+1,S.club,S.club,0,`Renovação (${S.renew.yrs} ano${S.renew.yrs>1?"s":""})`)}
  return null}
-function choose(i){const f=sign(i);try{if(f)track('transferencia','Aceitou proposta / transferência');else if(i<0)track('ficou-no-clube','Recusou as propostas e ficou')}catch(e){}if(f&&S.rb&&S.rb.y>S.year+1&&S.rb.n!==S.club&&!f.rbk&&f.fee)toast(`O ${nm(S.rb.n)} tem cláusula de recompra até ${S.rb.y}`);else if(f)toast(f.loan?`Emprestado ao ${nm(S.club)} por 1 ano`:`Contrato de ${f.yrs} anos com o ${nm(S.club)}!`);else toast(`Seguindo no ${nm(S.club)}`);
+function choose(i){const f=sign(i);if(f&&S.rb&&S.rb.y>S.year+1&&S.rb.n!==S.club&&!f.rbk&&f.fee)toast(`O ${nm(S.rb.n)} tem cláusula de recompra até ${S.rb.y}`);else if(f)toast(f.loan?`Emprestado ao ${nm(S.club)} por 1 ano`:`Contrato de ${f.yrs} anos com o ${nm(S.club)}!`);else toast(`Seguindo no ${nm(S.club)}`);
  S.year++;S.age++;S.offers=null;S.phase='events';S.ev=newEvents();save();hub()}
 
 /* ---------- blocos ---------- */
@@ -1351,6 +1359,101 @@ function timeline(){const {H,st,peak,gk}=tlData();if(!H.length)return '';
 
 /* ---- imagem de compartilhamento (formato story 1080x1920) ---- */
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+
+/* ===== LIGA DOS AMIGOS (por código, sem servidor) ===== */
+const ligaGet=()=>{try{return JSON.parse(localStorage.getItem('rumo-liga'))||[]}catch(e){return []}};
+const ligaSet=L=>{try{localStorage.setItem('rumo-liga',JSON.stringify(L.slice(-60)))}catch(e){}};
+const lgHash=t=>{let h=7;for(const c of 'rl-liga|'+t)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return h.toString(36).slice(-5)};
+function ligaEntry(){const D=window.__share;if(!D||!S)return null;const {T,peak,lv,bc}=D,H=S.hist,gk=S.pos==='GOL';
+ const top=Object.values(bc).sort((a,b)=>b.j-a.j)[0];
+ return {n:S.name,c:S.nat,p:S.pos,s:D.sc||0,l:lv?lv[0]:'',t:T.t,g:gk?T.cs:T.g,k:gk?1:0,j:T.j,o:peak.o1,cl:peak.club||top.n,y:H[0].y+'-'+H[H.length-1].y}}
+const lgId=e=>lgHash(e.n+e.c+e.p+e.s+e.y+e.j);
+function ligaCode(e){const js=JSON.stringify(e);const b=btoa(unescape(encodeURIComponent(js))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return b+'.'+lgHash(js)}
+function ligaDecode(code){try{code=String(code).trim();const m=code.match(/#liga=([^\s]+)/);if(m)code=m[1];const [b,h]=code.split('.');const js=decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/'))));if(lgHash(js)!==h)return null;const e=JSON.parse(js);return e&&e.n&&e.s!=null?e:null}catch(e){return null}}
+function ligaAdd(e,me){if(!e)return false;const L=ligaGet(),id=lgId(e);if(L.some(x=>x.id===id))return false;L.push({...e,id,me:me?1:0});ligaSet(L);return true}
+const lgLink=e=>'https://rumoalenda.com.br/#liga='+ligaCode(e);
+function ligaInvite(e){if(!e){const L=ligaGet().filter(x=>x.me).sort((a,b)=>b.s-a.s);e=L[0]}
+ const t=e?`⚽ Minha carreira no Rumo à Lenda: ${e.l} · ${e.s} pontos\n🏆 ${e.t} títulos · ${e.k?'🧤 '+e.g+' jogos sem sofrer gol':'⚽ '+e.g+' gols'}\n\nToque no link para entrar na minha liga e tentar me superar:\n${lgLink(e)}`:`⚽ Bora fazer uma liga no Rumo à Lenda? Monte sua carreira e manda o link do final aqui no grupo:\nhttps://rumoalenda.com.br`;
+ track('liga-codigo-compartilhado','Compartilhou o código da liga');if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)}
+function ligaSheet(){track('liga-aberta','Abriu a Liga dos amigos');const L=ligaGet().sort((a,b)=>b.s-a.s),md=['🥇','🥈','🥉'];
+ const rows=L.length?L.map((e,i)=>`<div class="lg-r ${e.me?'me':''}"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.cl,'',34)}<span class="lg-n"><b>${e.n}${e.me?' <i>você</i>':''}</b><small>${e.l} · ${e.t} títulos · ${e.k?e.g+' sem sofrer':e.g+' gols'}</small></span><span class="lg-s">${e.s}<small>pts</small></span><button class="lg-x" data-lgdel="${e.id}" aria-label="Tirar da liga">✕</button></div>`).join(''):`<p class="mute">Sua liga ainda está vazia. Termine uma carreira ou cole o link de um amigo.</p>`;
+ openSheet('Liga dos amigos',`<p class="small mute">Cada amigo joga a própria carreira e manda o link do final no grupo. Quem fizer mais pontos lidera a liga.</p><div class="lg-t">${rows}</div>
+ <div class="stack" style="margin-top:12px"><button class="btn w" id="lginv">Convidar no WhatsApp</button></div>
+ <p class="sect" style="margin-top:14px">ADICIONAR AMIGO</p><div class="lg-add"><input class="t" id="lgin" placeholder="Cole aqui o link ou código do amigo"><button class="btn" id="lgok">Adicionar</button></div>`);
+ const sh=document.querySelector('.sheet');
+ sh.querySelector('#lginv').onclick=()=>ligaInvite(null);
+ sh.querySelector('#lgok').onclick=()=>{const e=ligaDecode(sh.querySelector('#lgin').value);if(!e){toast('Código inválido');return}if(ligaAdd(e,false)){track('liga-amigo','Amigo adicionado na liga');toast(`${e.n} entrou na sua liga!`);ligaSheet()}else toast('Essa carreira já está na liga')};
+ sh.querySelectorAll('[data-lgdel]').forEach(b=>b.onclick=()=>{ligaSet(ligaGet().filter(x=>x.id!==b.dataset.lgdel));ligaSheet()})}
+function ligaFromHash(){const m=location.hash.match(/^#liga=(.+)$/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const e=ligaDecode(m[1]);if(!e){toast('Link da liga inválido');return}const novo=ligaAdd(e,false);if(novo)track('liga-amigo','Amigo adicionado na liga');
+ setTimeout(()=>{ligaSheet();toast(novo?`${e.n} entrou na sua liga! Agora tente superar.`:'Essa carreira já está na sua liga')},300)}
+/* ===== VÍDEO DA CARREIRA (vertical, para TikTok e Reels) ===== */
+async function makeVideo(prog){const D=window.__share;if(!D)return null;const {T,peak,lv,bc,ttS}=D,H=S.hist,gk=S.pos==='GOL';
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
+ try{await document.fonts.ready}catch(e){}
+ const W=720,Hh=1280,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ const st=H.reduce((a,h)=>{const l=a[a.length-1];if(l&&l.n===h.club){l.y1=h.y;l.p=l.p||h===peak}else a.push({n:h.club,y0:h.y,y1:h.y,p:h===peak});return a},[]).slice(0,12);
+ const imgs={};for(const o of st)if(!imgs[o.n])imgs[o.n]=await loadImg(CRESTS[o.n]||'');
+ const cv=await loadImg(COVER);
+ const fl=FLAG[S.nat]?await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="60" height="40">${FLAG[S.nat]}</svg>`)):null;
+ const F=(w,sz,f='"Barlow Condensed",Barlow,Arial,sans-serif')=>`${w} ${sz}px ${f}`;
+ const txt=(t,X,Y,font,col,al='center',a=1)=>{x.globalAlpha=a;x.font=font;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y);x.globalAlpha=1};
+ const fit=(t,max,w,sz)=>{let f=sz;x.font=F(w,f);while(x.measureText(t).width>max&&f>30){f-=2;x.font=F(w,f)}return f};
+ const E=v=>v<0?0:v>1?1:1-Math.pow(1-v,3),cl01=v=>v<0?0:v>1?1:v;
+ const tops=ttS.slice(0,6),DUR=16;
+ const sceneA=(t,a0,a1)=>Math.min(cl01((t-a0)/.35),cl01((a1-t)/.35));
+ function bg(){x.fillStyle='#050806';x.fillRect(0,0,W,Hh);const g=x.createRadialGradient(W/2,Hh*.55,40,W/2,Hh*.55,760);g.addColorStop(0,'rgba(185,242,75,.13)');g.addColorStop(1,'rgba(185,242,75,0)');x.fillStyle=g;x.fillRect(0,0,W,Hh)}
+ function frame(t){bg();
+  /* cena 1: capa + nome */
+  let a=sceneA(t,0,3.1);if(a>0){x.globalAlpha=a;if(cv){const ch=W*cv.height/cv.width,z=1+t*.03;x.drawImage(cv,W/2-W*z/2,90,W*z,ch*z);const fg=x.createLinearGradient(0,90+ch*.5,0,90+ch*z);fg.addColorStop(0,'rgba(5,8,6,0)');fg.addColorStop(1,'#050806');x.fillStyle=fg;x.fillRect(0,90+ch*.5,W,ch*z*.6)}
+   const e=E((t-.4)/.8);txt('MINHA CARREIRA',W/2,610+40*(1-e),F(700,30,'Barlow,Arial,sans-serif'),'#b9f24b','center',a*e);
+   const nm2=S.name.toUpperCase(),fs=fit(nm2,W-80,800,96);txt(nm2,W/2,700+40*(1-E((t-.7)/.8)),F(800,fs),'#f2f5f3','center',a*E((t-.7)/.8));
+   const line=`#${S.num} · ${POS[S.pos][0]} · ${CO[S.nat]?CO[S.nat][0]:''}`;x.font=F(500,30,'Barlow,Arial,sans-serif');const lw=x.measureText(line).width,lx=W/2-(lw+(fl?50:0))/2,ea=a*E((t-1.1)/.8);
+   x.globalAlpha=ea;if(fl)x.drawImage(fl,lx,752,39,26);txt(line,lx+(fl?50:0),775,F(500,30,'Barlow,Arial,sans-serif'),'#cfdad3','left',ea);
+   txt(`${H[0].y}–${H[H.length-1].y}`,W/2,830,F(500,28,'Barlow,Arial,sans-serif'),'#8fa197','center',ea);x.globalAlpha=1}
+  /* cena 2: trajetória */
+  a=sceneA(t,3,7.6);if(a>0){txt('A TRAJETÓRIA',W/2,250,F(800,64),'#f2f5f3','center',a);txt(`${Object.keys(bc).length} ${Object.keys(bc).length>1?'clubes':'clube'}`,W/2,300,F(600,30,'Barlow,Arial,sans-serif'),'#8fa197','center',a);
+   const per=st.length<=4?2:3,sz=st.length<=4?190:150,gx=(W-per*sz-(per-1)*30)/2,stp=Math.min(.7,3.6/st.length);
+   st.forEach((o,i)=>{const e=E((t-3.3-i*stp)/.45);if(e<=0)return;const cx=gx+(i%per)*(sz+30),cy=380+Math.floor(i/per)*(sz+110);const im=imgs[o.n];const s2=sz*(.6+.4*e);
+    x.globalAlpha=a*e;if(im){const r=Math.min(s2/im.width,s2/im.height);x.drawImage(im,cx+sz/2-im.width*r/2,cy+sz/2-im.height*r/2,im.width*r,im.height*r)}
+    if(o.p){x.fillStyle='#f4c430';x.beginPath();for(let k=0;k<10;k++){const ang=-Math.PI/2+k*Math.PI/5,rr=k%2?9:22;x.lineTo(cx+sz-6+rr*Math.cos(ang),cy+10+rr*Math.sin(ang))}x.fill()}
+    txt(o.y0===o.y1?String(o.y0):`${o.y0}–${String(o.y1).slice(2)}`,cx+sz/2,cy+sz+40,F(600,28,'Barlow,Arial,sans-serif'),o.p?'#f4c430':'#cfdad3','center',a*e);x.globalAlpha=1})}
+  /* cena 3: números */
+  a=sceneA(t,7.5,11.1);if(a>0){txt('OS NÚMEROS',W/2,250,F(800,64),'#f2f5f3','center',a);
+   const nums=[[T.j,'JOGOS'],[gk?T.cs:T.g,gk?'SEM SOFRER':'GOLS'],[T.a,'ASSIST.'],[T.t,T.t===1?'TÍTULO':'TÍTULOS']],bw=300,bh=250,gx=(W-bw*2-30)/2;
+   nums.forEach(([v,l],i)=>{const cx=gx+(i%2)*(bw+30),cy=340+Math.floor(i/2)*(bh+30),e=E((t-7.7-i*.25)/.5),k=E((t-7.9-i*.25)/1.6);
+    x.globalAlpha=a*e;x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.roundRect(cx,cy,bw,bh,30);x.fill();x.globalAlpha=1;
+    txt(String(Math.round(v*k)),cx+bw/2,cy+150,F(800,110),i===1||i===3?'#b9f24b':'#f2f5f3','center',a*e);txt(l,cx+bw/2,cy+205,F(700,28,'Barlow,Arial,sans-serif'),'#8fa197','center',a*e)});
+   txt(`Overall máximo ${peak.o1}`,W/2,980,F(700,40),'#cfdad3','center',a*E((t-9)/.6))}
+  /* cena 4: conquistas */
+  a=sceneA(t,11,13.6);if(a>0){txt('CONQUISTAS',W/2,250,F(800,64),'#f2f5f3','center',a);
+   if(!tops.length)txt('Nenhum título, mas muita história.',W/2,600,F(600,40),'#cfdad3','center',a*E((t-11.3)/.6));
+   tops.forEach(([tt,ys],i)=>{const e=E((t-11.2-i*.25)/.45),y=360+i*118;x.globalAlpha=a*e;x.fillStyle='rgba(255,255,255,.05)';x.beginPath();x.roundRect(60+40*(1-e),y,W-120,96,24);x.fill();x.globalAlpha=1;
+    txt(`${ys.length}×`,110+40*(1-e),y+64,F(800,50),'#f4c430','left',a*e);const f2=fit(tt,W-330,700,40);txt(tt,210+40*(1-e),y+62,F(700,f2),'#f2f5f3','left',a*e)})}
+  /* cena 5: nível final */
+  a=cl01((t-13.5)/.35);if(a>0){const e=E((t-13.6)/.6),lvn=(lv?lv[0]:'').toUpperCase();
+   txt('FIM DE CARREIRA',W/2,420,F(700,34,'Barlow,Arial,sans-serif'),'#8fa197','center',a);
+   x.save();x.translate(W/2,560);x.scale(.6+.4*e,.6+.4*e);let lf=92;x.font=F(800,lf);while(x.measureText(lvn).width>W-150&&lf>40){lf-=4;x.font=F(800,lf)}const tw=x.measureText(lvn).width+90;x.globalAlpha=a;x.fillStyle='#b9f24b';x.beginPath();x.roundRect(-tw/2,-80,tw,130,65);x.fill();x.fillStyle='#0d1600';x.textAlign='center';x.fillText(lvn,0,22);x.restore();x.globalAlpha=1;
+   txt(`${D.sc||0} pontos`,W/2,720,F(700,44),'#f2f5f3','center',a*E((t-14)/.5));
+   txt('Monte a sua carreira:',W/2,1000,F(600,32,'Barlow,Arial,sans-serif'),'#cfdad3','center',a*E((t-14.3)/.5));
+   txt('rumoalenda.com.br',W/2,1060,F(800,58),'#b9f24b','center',a*E((t-14.3)/.5))}
+  /* marca d'água */
+  txt('RUMO À LENDA',W/2,Hh-50,F(800,30),'rgba(242,245,243,.35)')}
+ const types=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+ const mt=types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+ frame(0);const stream=c.captureStream(30);let rec;try{rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:5e6}:{videoBitsPerSecond:5e6})}catch(e){return null}
+ const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();
+ await new Promise(res=>{const step=()=>{const t=(performance.now()-t0)/1000;frame(Math.min(t,DUR));if(prog)prog(Math.min(1,t/DUR));if(t<DUR+.2)setTimeout(step,1000/30);else res()};step()});
+ rec.stop();await done;const type=(rec.mimeType||mt||'video/webm').split(';')[0];return {blob:new Blob(ch,{type}),ext:type.includes('mp4')?'mp4':'webm',type}}
+async function openVideo(){if(!window.MediaRecorder){toast('Seu navegador não consegue gerar vídeo. Use a imagem.');return}
+ track('video-gerado','Vídeo da carreira gerado');
+ openSheet('Vídeo da carreira',`<div class="vd-w"><p class="mute">Gerando o vídeo… leva uns 16 segundos. Deixe esta tela aberta.</p><div class="vd-bar"><i id="vdp"></i></div></div>`);
+ const r=await makeVideo(p=>{const b=document.getElementById('vdp');if(b)b.style.width=Math.round(p*100)+'%'});
+ if(!document.querySelector('.sheet'))return;if(!r||!r.blob.size){toast('Não deu para gerar o vídeo neste aparelho');return}
+ const url=URL.createObjectURL(r.blob),file=new File([r.blob],'minha-carreira-rumo-a-lenda.'+r.ext,{type:r.type});const can=navigator.canShare&&navigator.canShare({files:[file]});
+ openSheet('Vídeo da carreira',`<video class="vd-v" src="${url}" controls playsinline autoplay muted loop></video><div class="stack" style="margin-top:12px">${can?'<button class="btn w" id="vdsh">Compartilhar vídeo</button>':''}<a class="btn ${can?'sec ':''}w" href="${url}" download="minha-carreira-rumo-a-lenda.${r.ext}" style="text-align:center;text-decoration:none">Baixar vídeo</a></div><p class="small mute" style="margin-top:8px">Poste no TikTok, Reels ou Status e coloque a música que quiser.</p>`);
+ const b=document.getElementById('vdsh');if(b)b.onclick=async()=>{try{await navigator.share({files:[file],text:'Minha carreira no Rumo à Lenda ⚽ Monte a sua: https://rumoalenda.com.br'});track('carreira-compartilhada','Carreira compartilhada (vídeo)')}catch(e){if(e.name!=='AbortError')toast('Não deu para compartilhar, use "Baixar vídeo"')}}}
 async function shareCard(){const D=window.__share;if(!D)return null;const {T,peak,lv,bc}=D,H=S.hist,gk=S.pos==='GOL';
  try{await document.fonts.ready}catch(e){}
  const W=1080,Hh=4200,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
@@ -1510,7 +1613,7 @@ function summary(){nav('summary');$('#restart').hidden=false;if(!S.hof&&!S.view)
   if(score>215)return pk('Craque',['Brilhou nos maiores palcos do futebol.','Fez o difícil parecer fácil por anos.','Uma carreira que muito jogador sonha ter.']);
   if(score>140)return pk('Bom jogador',['Respeitado por onde passou.','Todo técnico dormia tranquilo com você em campo.','Nem sempre o mais famoso, sempre importante.']);
   if(score>100)return pk('Operário da bola',['Muito suor e amor pela camisa.','Nunca deu uma bola por perdida.','Faltou holofote, sobrou entrega.']);
-  return pk('Mediano',['Não foi brilhante, mas viveu o sonho de ser jogador.','Teve seus bons momentos, e isso ninguém tira.','Cumpriu o seu papel em campo.'])})();window.__share.lv=lv;if(!S.view&&!S.hof)track('nivel-'+tslug(lv[0]),'Fim de carreira: '+lv[0]);
+  return pk('Mediano',['Não foi brilhante, mas viveu o sonho de ser jogador.','Teve seus bons momentos, e isso ninguém tira.','Cumpriu o seu papel em campo.'])})();window.__share.lv=lv;window.__share.ttS=ttS;window.__share.sc=Math.round(score);if(!S.view)try{ligaAdd(ligaEntry(),true)}catch(e){}
  if(!S.hof){S.hof=1;try{const L=hof();const id=Date.now();try{const snap=JSON.parse(JSON.stringify(S));delete snap.cr;delete snap.offers;delete snap.mid;const A=arch();A.push({id,S:snap});localStorage.setItem('rumo-arch',JSON.stringify(A.slice(-3)))}catch(e){}L.push({id,mode:S.mode||'cla',name:S.name,num:S.num,pos:POS[S.pos][0],nat:S.nat,club:Object.values(bc).sort((a,b)=>b.j-a.j)[0].n,clubs:Object.keys(bc),y0:H[0].y,y1:H[H.length-1].y,lv:lv[0],peak:peak.o1,j:T.j,g:T.g,a:T.a,cs:T.cs,gk,t:T.t,nj:T.nj,sc:Math.round(score)});localStorage.setItem('rumo-hof',JSON.stringify(L.slice(-3)))}catch(e){}save()}
  const W=Math.max(1,H.length-1);
  const pts=H.map((h,i)=>`${(i/W*100).toFixed(2)},${(100-(h.o1-40)/59*100).toFixed(2)}`).join(' ');
@@ -1530,10 +1633,11 @@ function summary(){nav('summary');$('#restart').hidden=false;if(!S.hof&&!S.view)
    return `<div class="txr"><b>${x.y}</b><div class="tcl">${x.from?`${crest(x.from,'',24)}<i>›</i>`:''}${crest(x.to,'',24)}<strong>${nm(x.to)}</strong></div><em class="${x.fee?'pg':''}">${v}</em></div>`}).join('')}</div>`})()}
  ${H.some(h=>h.w)?`<p class="sect">TABELAS E COPAS</p><p class="mute small" style="margin:-4px 0 8px">Classificação de todas as ligas e mata-mata das copas, ano a ano.</p><div class="w-yrs">${H.filter(h=>h.w).map(h=>`<button data-world="${h.y}">${h.y}</button>`).join('')}</div>`:''}
  <p class="sect">POR CLUBE</p>${clubCards()}
- ${S.view?'':`<div class="card pixe"><span class="pix-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3.2C14 6.1 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></span><div><b>Curtiu a carreira?</b><p>O Rumo à Lenda é gratuito e sem anúncios. Se quiser apoiar, qualquer valor via PIX ajuda a manter o jogo no ar.</p><button class="btn sec w" id="pixe">Copiar chave PIX</button></div></div>`}<div class="stack" style="margin-top:18px"><button class="btn w shr" data-share="1">📸 Compartilhar minha carreira</button><button class="btn sec w" id="cp">Copiar resumo</button><button class="btn sec w" id="again">Jogar outra carreira</button></div>`);
- main.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>statSheet(b.dataset.st));$('#cp').onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>toast('Resumo copiado!'),()=>toast('Não foi possível copiar'))};
- if($('#pixe'))$('#pixe').onclick=()=>{track('pix-copiado','Chave PIX copiada · fim da carreira');const k='davids.s18.ds@gmail.com',ok=()=>{toast('Chave PIX copiada!');$('#pixe').textContent='Copiada ✓'};
-  if(navigator.clipboard)navigator.clipboard.writeText(k).then(ok,()=>toast('Chave PIX: '+k));else toast('Chave PIX: '+k)};
+ ${S.view?'':`<div class="card pixe"><span class="pix-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3.2C14 6.1 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></span><div><b>Curtiu a carreira?</b><p>O Rumo à Lenda é gratuito e sem anúncios. Ajude a manter o jogo no ar com apenas <b>R$ 3,99</b> via PIX.</p><button class="btn sec w" id="pixe">Copiar PIX de R$ 3,99</button><small class="pix-s2">No banco: Pix → Pix Copia e Cola. O valor já vem preenchido.</small></div></div>`}<div class="card lg-card"><span class="tag">🏆 LIGA DOS AMIGOS</span><p>Sua carreira fez <b>${Math.round(score)} pontos</b>. Mande para o grupo e veja quem vai mais longe.</p><div class="stack" style="margin-top:10px"><button class="btn w" id="lgsend">Desafiar amigos no WhatsApp</button><button class="btn sec w" id="lgopen">Ver a liga</button></div></div>
+<div class="stack" style="margin-top:18px"><button class="btn w shr" id="vidgo">🎬 Vídeo da carreira para TikTok e Reels</button><button class="btn w shr" data-share="1">📸 Compartilhar minha carreira</button><button class="btn sec w" id="cp">Copiar resumo</button><button class="btn sec w" id="again">Jogar outra carreira</button></div>`);
+ main.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>statSheet(b.dataset.st));$('#vidgo').onclick=openVideo;$('#lgsend').onclick=()=>ligaInvite(ligaEntry());$('#lgopen').onclick=ligaSheet;$('#cp').onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>toast('Resumo copiado!'),()=>toast('Não foi possível copiar'))};
+ if($('#pixe'))$('#pixe').onclick=()=>{track('pix-copiado','PIX de R$ 3,99 copiado · fim da carreira');const k=PIXCC,ok=()=>{toast('PIX copiado! Cole no app do banco em Pix Copia e Cola');$('#pixe').textContent='Copiado ✓'};
+  const fb=()=>{const t=document.createElement('textarea');t.value=k;document.body.append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Não deu para copiar')}t.remove()};if(navigator.clipboard)navigator.clipboard.writeText(k).then(ok,fb);else fb()};
  $('#again').onclick=()=>{S=null;try{localStorage.removeItem('rumo-lenda')}catch(e){}home()}}
 
 /* ---------- trilha sonora: 5 músicas originais em estilos diferentes, tocadas pelo próprio navegador (Web Audio) ---------- */
@@ -1625,15 +1729,22 @@ const MUS=(()=>{
  const pref=()=>{try{return localStorage.getItem('rumo-mus')!=='0'}catch(e){return true}};
  const setPref=v=>{try{localStorage.setItem('rumo-mus',v?'1':'0')}catch(e){}};
  function sync(){const b=document.getElementById('mbtn');if(b){b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Desligar música':'Ligar música')}label()}
- function toggle(){if(on){stop();setPref(false);track('musica-desligada','Desligou a música')}else{start();setPref(true);track('musica-ligada','Ligou a música');toast(`♪ ${TR[ti].name} · ${TR[ti].sty}`)}}
+ function toggle(){if(on){stop();setPref(false)}else{start();setPref(true);toast(`♪ ${TR[ti].name} · ${TR[ti].sty}`)}}
  /* navegadores só liberam som depois de um toque: a trilha começa no primeiro toque, se estiver ligada */
- const first=e=>{if(e.target.closest&&e.target.closest('.mus'))return;document.removeEventListener('pointerdown',first,true);if(pref()&&!on)start()};
- document.addEventListener('pointerdown',first,true);
+ const UEV=['pointerup','touchend','click','keydown'],unf=()=>UEV.forEach(t=>document.removeEventListener(t,first,true));
+ /* música ligada direto: começa no primeiro toque da pessoa em qualquer lugar (o navegador não deixa tocar antes de um toque) */
+ const first=e=>{if(e.target&&e.target.closest&&e.target.closest('.mus'))return;unf();if(!on)start();else if(ac&&ac.state!=='running')ac.resume()};
+ UEV.forEach(t=>document.addEventListener(t,first,true));
  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
- document.getElementById('mbtn').onclick=()=>{document.removeEventListener('pointerdown',first,true);toggle()};document.getElementById('mnext').onclick=()=>{document.removeEventListener('pointerdown',first,true);next();setPref(true)};
+ document.getElementById('mbtn').onclick=()=>{unf();toggle()};document.getElementById('mnext').onclick=()=>{unf();next();setPref(true)};
  return {toggle,next,sync,tracks:TR.map(t=>t.name)}})();
 
 const sv=load();if(sv&&!sv.over&&sv.club){S=sv;S.ach??=[];S.cr??={};CLUBS.forEach(c=>{if(S.cr[c[0]]==null)S.cr[c[0]]=c[2]});hub()}else home();
+ligaFromHash();addEventListener('hashchange',ligaFromHash);
+/* aviso fixo de apoio (some sozinho depois de 05/12/2026) */
+(function(){if(new Date()>new Date(2027,0,2))return;const d=document.createElement('div');d.className='alrt';d.innerHTML=`<span>⚠️ O jogo pode sair do ar no dia <b>01/01/2027</b>. Quer que continue? Apoie no PIX por apenas <b>R$ 3,99</b>.</span><button id="alrtb">Apoiar</button>`;document.body.append(d);document.body.classList.add('has-alrt');
+ d.querySelector('#alrtb').onclick=()=>{track('botao-apoiar','Apertou Apoiar no aviso fixo');const b=d.querySelector('#alrtb'),ok=()=>{toast('PIX de R$ 3,99 copiado! Cole no app do banco em Pix Copia e Cola');b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Apoiar',2500)};
+  const fb=()=>{const t=document.createElement('textarea');t.value=PIXCC;document.body.append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Não deu para copiar')}t.remove()};navigator.clipboard?navigator.clipboard.writeText(PIXCC).then(ok,fb):fb()}})();
 }
 </script>
 </body>
