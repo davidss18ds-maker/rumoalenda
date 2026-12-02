@@ -776,10 +776,10 @@ ${sn?`<text x="70" y="44" text-anchor="middle" font-family="Barlow Condensed, sa
  main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const old=mode;mode=b.dataset.mode;main.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
   if(mode==='gol')setPos('GOL');else if(old==='gol')setPos('ATA');main.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('off',mode==='gol'&&x.dataset.p!=='GOL'))});
  $('#go').onclick=()=>{const typed=$('#pn').value.trim(),name=typed||pick(NAMES[nat]);const num=cl(parseInt($('#pnum').value)||10,1,99);lastPre={mode,nat,uf,pos,name:typed,num,sel:{...sel}};
-  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:74+ri(0,8)+ri(0,8),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
+  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:(()=>{const x=R();return x<.05?ri(62,68):x<.23?ri(69,78):x<.63?ri(79,83):x<.88?ri(84,88):ri(90,96)})(),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
   if(sel.ori===1){S.pot+=2;S.fame=3}if(sel.ori===2){S.pot-=1;S.mor=72}if(sel.edu===1){S.pot-=1}if(sel.edu===0){S.ovr=57}
-  if(mode==='raiz'){S.ovr-=4;S.pot+=4;S.fame=0;S.mor=Math.max(S.mor,70)}
-  if(mode==='estrela'){S.ovr+=4;S.pot+=4;S.fame=18}
+  if(mode==='raiz'){S.ovr-=4;S.fame=0;S.mor=Math.max(S.mor,70)}
+  if(mode==='estrela'){S.ovr+=4;S.fame=18}
   first()}}
 
 function first(){nav('first');const home=CLUBS.filter(c=>c[1]===S.nat);const by=t=>home.filter(c=>tier(c[2])[0]===t);
@@ -1299,16 +1299,16 @@ function simSeason(){
  if(S.year>=2028&&(S.year-2028)%4===0&&S.age>=18&&S.age<=23&&S.ovr>=N.nt-9){nj+=ri(4,6);if(R()<cl(N.wc*2.4+(S.ovr-N.nt)/60,.02,.4))titles.push('Ouro Olímpico')}
  /* prêmios */
  const aw=[];const big=titles.some(t=>/Champions League|Libertadores|Copa do Mundo|Mundial|Intercontinental/.test(t));
- if(S.ovr>=89&&j>=30&&R()<cl((S.ovr-88)*.08+(big?.2:0)+(g+a>=40?.15:0),0,.8))aw.push('Bola de Ouro');
+ if(S.ovr>=85&&co[1]==='EU'&&r>=80&&j>=30&&R()<cl((S.ovr-84)*.025+(big?.1:0)+(g+a>=40?.06:0),0,.5))aw.push('Bola de Ouro');
  if(g>=22&&R()<.55)aw.push(`Artilheiro · ${co[2]}`);
  if(nota>=7.5&&j>=25&&R()<.45)aw.push(`Craque · ${co[2]}`);
  if(S.age<=21&&S.ovr>=77&&j>=20&&!S.hist.some(h=>h.aw.includes('Revelação do ano'))&&R()<.6)aw.push('Revelação do ano');
  if(S.pos==='GOL'&&cs>=20&&R()<.5)aw.push('Luva de Ouro');
  if(S.ovr>=86&&nota>=7.3&&R()<.5)aw.push('Seleção da temporada');
  /* evolução */
- const A=S.mode==='gol'&&S.age>=28?S.age-2:S.age;let gr=A<=18?ri(1,4):A<=21?ri(1,3):A<=24?ri(0,2):A<=27?ri(0,1):A<=30?ri(-1,1):A<=33?ri(-2,0):A<=36?ri(-3,-1):ri(-4,-2);
- if(S.mode==='raiz'&&S.age<=22&&R()<.5)gr+=1;
- if(gr>0){const dev=cl(share*.85*(1-inj)+(s20?s20.j/30*.35:0),0,.8);gr=Math.round(gr*(.45+.7*dev));if(S.ovr>=S.pot-5&&R()<.5)gr=Math.min(gr,1);if(S.ovr+gr>S.pot)gr=Math.max(0,Math.min(gr,S.pot-S.ovr+(R()<.3?1:0)))}
+ const A=S.mode==='gol'&&S.age>=28?S.age-2:S.age;let gr=A<=18?ri(2,5):A<=21?ri(1,4):A<=24?ri(0,3):A<=27?ri(0,2):A<=30?ri(-1,1):A<=33?ri(-2,0):A<=36?ri(-3,-1):ri(-4,-2);
+ if(S.mode==='raiz'&&S.age<=22&&R()<.5)gr+=1;if(A<=26&&gr>=0){const gp=S.pot-S.ovr;if(gp>=16)gr+=2;else if(gp>=9)gr+=1}
+ if(gr>0){const dev=cl(share*.85*(1-inj)+(s20?s20.j/30*.35:0),0,.8);gr=Math.round(gr*(.6+.7*dev));if(S.ovr>=S.pot-5&&R()<.5)gr=Math.min(gr,1);if(S.ovr+gr>S.pot)gr=Math.max(0,Math.min(gr,S.pot-S.ovr+(R()<.3?1:0)))}
  else if(S.prev)gr=Math.min(0,gr+1);
  const o0=S.ovr;S.ovr=cl(S.ovr+gr,40,99);
  S.fame=cl(Math.round(S.fame*.93+titles.length*4+g/6+a/10+aw.length*7+(nj?3:0)),0,100);
@@ -1724,10 +1724,10 @@ function summary(){nav('summary');$('#restart').hidden=false;if(!S.hof&&!S.view)
  window.__share={T,peak,lv:null,bc};
  const score=peak.o1*1.2+T.t*3+bal*25+bigT*8+(gk?T.cs/6:(T.g+T.a*.6)/12)+T.nj/10;
  const lv=(()=>{let h=0;for(const c of (S.name||'')+H[0].y)h=(h*31+c.charCodeAt(0))>>>0;const pk=(t,L)=>[t,L[h%L.length]];
-  if(score>290)return pk('Lenda',['Seu nome vai ser lembrado por gerações.','Daqui a 50 anos ainda vão falar de você.','O mundo inteiro parou para te ver jogar.']);
-  if(score>215)return pk('Craque',['Brilhou nos maiores palcos do futebol.','Fez o difícil parecer fácil por anos.','Uma carreira que muito jogador sonha ter.']);
-  if(score>140)return pk('Bom jogador',['Respeitado por onde passou.','Todo técnico dormia tranquilo com você em campo.','Nem sempre o mais famoso, sempre importante.']);
-  if(score>100)return pk('Operário da bola',['Muito suor e amor pela camisa.','Nunca deu uma bola por perdida.','Faltou holofote, sobrou entrega.']);
+  const P=peak.o1;if(P>=90)return pk('Lenda',['Seu nome vai ser lembrado por gerações.','Daqui a 50 anos ainda vão falar de você.','O mundo inteiro parou para te ver jogar.']);
+  if(P>=85)return pk('Craque',['Brilhou nos maiores palcos do futebol.','Fez o difícil parecer fácil por anos.','Uma carreira que muito jogador sonha ter.']);
+  if(P>=80)return pk('Bom jogador',['Respeitado por onde passou.','Todo técnico dormia tranquilo com você em campo.','Nem sempre o mais famoso, sempre importante.']);
+  if(P>=70)return pk('Operário da bola',['Muito suor e amor pela camisa.','Nunca deu uma bola por perdida.','Faltou holofote, sobrou entrega.']);
   return pk('Mediano',['Não foi brilhante, mas viveu o sonho de ser jogador.','Teve seus bons momentos, e isso ninguém tira.','Cumpriu o seu papel em campo.'])})();window.__share.lv=lv;window.__share.ttS=ttS;window.__share.sc=Math.round(score);if(!S.view)try{ligaAdd(ligaEntry(),true)}catch(e){}
  if(!S.hof){S.hof=1;try{const L=hof();const id=Date.now();try{const snap=JSON.parse(JSON.stringify(S));delete snap.cr;delete snap.offers;delete snap.mid;const A=arch();A.push({id,S:snap});localStorage.setItem('rumo-arch',JSON.stringify(A.slice(-3)))}catch(e){}L.push({id,mode:S.mode||'cla',name:S.name,num:S.num,pos:POS[S.pos][0],nat:S.nat,club:Object.values(bc).sort((a,b)=>b.j-a.j)[0].n,clubs:Object.keys(bc),y0:H[0].y,y1:H[H.length-1].y,lv:lv[0],peak:peak.o1,j:T.j,g:T.g,a:T.a,cs:T.cs,gk,t:T.t,nj:T.nj,sc:Math.round(score)});localStorage.setItem('rumo-hof',JSON.stringify(L.slice(-3)))}catch(e){}save()}
  const W=Math.max(1,H.length-1);
@@ -1884,7 +1884,7 @@ function injGate(cont){
 const FB={k:'AIzaSyDq2UjCY4is1M9mAGASdbnytbveE6q__zA',p:'rumo-a-lenda-fe457'};
 const FBU=`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents`;
 const hwMine=()=>{try{return JSON.parse(localStorage.getItem('rumo-hofw'))||[]}catch(e){return []}};
-const hwLv=p=>p>290?L3('Lenda','Legend','Leyenda'):p>215?L3('Craque','Star','Crack'):p>140?L3('Bom jogador','Good player','Buen jugador'):p>100?L3('Operário da bola','Hard worker','Obrero del balón'):L3('Mediano','Average','Mediocre');
+const hwLv=(p,o)=>o!=null?(o>=90?L3('Lenda','Legend','Leyenda'):o>=85?L3('Craque','Star','Crack'):o>=80?L3('Bom jogador','Good player','Buen jugador'):o>=70?L3('Operário da bola','Hard worker','Obrero del balón'):L3('Mediano','Average','Mediocre')):p>290?L3('Lenda','Legend','Leyenda'):p>215?L3('Craque','Star','Crack'):p>140?L3('Bom jogador','Good player','Buen jugador'):p>100?L3('Operário da bola','Hard worker','Obrero del balón'):L3('Mediano','Average','Mediocre');
 const fv=v=>v==null?null:('integerValue' in v)?+v.integerValue:('stringValue' in v)?v.stringValue:('doubleValue' in v)?+v.doubleValue:null;
 async function hwTop(n=50){const r=await fetch(`${FBU}:runQuery?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'hof'}],orderBy:[{field:{fieldPath:'pts'},direction:'DESCENDING'}],limit:n}})});
  if(!r.ok)throw new Error(r.status);const j=await r.json();return j.filter(x=>x.document).map(x=>{const f=x.document.fields,o={id:x.document.name.split('/').pop()};for(const k in f)o[k]=fv(f[k]);return o})}
@@ -1904,7 +1904,7 @@ async function hofSheet(hl,rk){track('hall-aberto','Abriu o Hall da Fama');const
  openSheet(T,`<div data-notr><p class="small mute">${L3('As 50 maiores carreiras de quem joga o Rumo à Lenda no mundo todo. Toque num jogador para ver a carreira.','The 50 greatest careers from Rumo à Lenda players around the world. Tap a player to see the career.','Las 50 mejores carreras de quienes juegan Rumo à Lenda en todo el mundo. Toca un jugador para ver su carrera.')}</p><div class="lg-t" id="hwl"><p class="mute" style="padding:14px 0">${L3('Carregando ranking...','Loading ranking...','Cargando ranking...')}</p></div></div>`);
  const box=document.querySelector('.sheet #hwl');if(document.querySelector('.sheet .sh-h b'))document.querySelector('.sheet .sh-h b').setAttribute('data-notr','');
  try{const L=await hwTop(50);const mine=hwMine(),md=['🥇','🥈','🥉'];if(!document.body.contains(box))return;
-  box.innerHTML=(L.length?L.map((e,i)=>{const me=mine.includes(e.id),gk=e.pos==='GOL';return `<div class="lg-r hw-r ${me?'me':''}" data-hw="${i}" role="button" tabindex="0"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.clubs,'',34)}<span class="lg-n"><b>${FLAG[e.nat]?flag(e.nat,11)+' ':''}${String(e.n).replace(/[<>&]/g,'')}${me?` <i>${L3('você','you','tú')}</i>`:''}</b><small>${hwLv(e.pts)} · ${e.t} ${e.t===1?L3('título','title','título'):L3('títulos','titles','títulos')} · ${e.g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}${e.bo?` · ${e.bo}× ⚽ ${L3('Bola de Ouro','Ballon d\'Or','Balón de Oro')}`:''}</small></span><span class="lg-s">${e.pts}<small>pts</small></span></div>`}).join(''):`<p class="mute" style="padding:14px 0">${L3('Ninguém entrou ainda. Termine uma carreira e seja o primeiro!','Nobody yet. Finish a career and be the first!','Nadie todavía. ¡Termina una carrera y sé el primero!')}</p>`)
+  box.innerHTML=(L.length?L.map((e,i)=>{const me=mine.includes(e.id),gk=e.pos==='GOL';return `<div class="lg-r hw-r ${me?'me':''}" data-hw="${i}" role="button" tabindex="0"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.clubs,'',34)}<span class="lg-n"><b>${FLAG[e.nat]?flag(e.nat,11)+' ':''}${String(e.n).replace(/[<>&]/g,'')}${me?` <i>${L3('você','you','tú')}</i>`:''}</b><small>${hwLv(e.pts,e.ovr)} · ${e.t} ${e.t===1?L3('título','title','título'):L3('títulos','titles','títulos')} · ${e.g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}${e.bo?` · ${e.bo}× ⚽ ${L3('Bola de Ouro','Ballon d\'Or','Balón de Oro')}`:''}</small></span><span class="lg-s">${e.pts}<small>pts</small></span></div>`}).join(''):`<p class="mute" style="padding:14px 0">${L3('Ninguém entrou ainda. Termine uma carreira e seja o primeiro!','Nobody yet. Finish a career and be the first!','Nadie todavía. ¡Termina una carrera y sé el primero!')}</p>`)
    +(hl&&rk>50?`<p class="small" style="margin-top:10px">${L3(`Sua carreira está em ${rk}º lugar. Faltou pouco para o top 50!`,`Your career is #${rk}. Almost in the top 50!`,`Tu carrera está en el puesto ${rk}. ¡Casi en el top 50!`)}</p>`:'');
   HWL=L;box.querySelectorAll('[data-hw]').forEach(r=>r.onclick=()=>hwCard(+r.dataset.hw));const me=box.querySelector('.lg-r.me');if(me&&hl)me.scrollIntoView({block:'center'})}
  catch(err){if(document.body.contains(box))box.innerHTML=`<p class="mute" style="padding:14px 0">${L3('Não deu para carregar o ranking. Confira a internet e tente de novo.','Could not load the ranking. Check your connection and try again.','No se pudo cargar el ranking. Revisa tu conexión e inténtalo de nuevo.')}</p>`}}
@@ -1925,7 +1925,7 @@ function hwCard(i){const e=HWL[i];if(!e)return;const gk=e.pos==='GOL';let C=null
  const tits=C&&C.t&&C.t.length?C.t.map(([t,n])=>`<span class="hw-tt">🏆 ${n>1?n+'× ':''}${esc(t)}</span>`).join(''):'';
  const aws=C&&C.a&&C.a.length?C.a.map(([t,n])=>`<span class="hw-tt aw">⭐ ${n>1?n+'× ':''}${esc(t)}</span>`).join(''):'';
  openSheet(`${md[i]||(i+1)+'º'} ${esc(e.n)}`,`<button class="ghost" id="hwback" style="margin-bottom:12px">‹ ${L3('Voltar ao ranking','Back to ranking','Volver al ranking')}</button>
- <div class="hw-hd">${crest(e.clubs,'',56)}<div><p class="hw-nm">${FLAG[e.nat]?flag(e.nat,13)+' ':''}${esc(e.n)}</p><p class="small mute">${POS[e.pos]?POS[e.pos][0]:''} · ${esc(e.y).replace('-','–')}</p><p class="hw-lv">${hwLv(e.pts)} · <b>${e.pts} pts</b></p></div></div>
+ <div class="hw-hd">${crest(e.clubs,'',56)}<div><p class="hw-nm">${FLAG[e.nat]?flag(e.nat,13)+' ':''}${esc(e.n)}</p><p class="small mute">${POS[e.pos]?POS[e.pos][0]:''} · ${esc(e.y).replace('-','–')}</p><p class="hw-lv">${hwLv(e.pts,e.ovr)} · <b>${e.pts} pts</b></p></div></div>
  <div class="hw-sts">${st(e.ovr,L3('OVR máx','Peak OVR','Media máx'))}${st(e.g,gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles'))}${st(e.t,L3('títulos','titles','títulos'))}${st(e.bo||0,L3('Bolas de Ouro','Ballons d\'Or','Balones de Oro'))}</div>
  <p class="sect" style="margin-top:14px">${L3('CLUBES','CLUBS','CLUBES')}</p><div class="hw-cls">${clubs}</div>
  ${tits?`<p class="sect" style="margin-top:14px">${L3('TÍTULOS','TITLES','TÍTULOS')}</p><div class="hw-tts">${tits}</div>`:''}
@@ -1934,7 +1934,7 @@ function hwCard(i){const e=HWL[i];if(!e)return;const gk=e.pos==='GOL';let C=null
  ${!C?`<p class="small mute" style="margin-top:12px">${L3('Carreira enviada antes da atualização: só o resumo está disponível.','Career sent before the update: only the summary is available.','Carrera enviada antes de la actualización: solo está el resumen.')}</p>`:''}`);
  const sh=document.querySelector('.sheet');sh.querySelector('#hwback').onclick=()=>hwBack();track('hall-carreira','Viu carreira no Hall da Fama')}
 function hwBack(){const T=L3('🌍 Hall da Fama mundial','🌍 World Hall of Fame','🌍 Salón de la Fama mundial');const mine=hwMine(),md=['🥇','🥈','🥉'];
- openSheet(T,`<div data-notr><div class="lg-t" id="hwl">${HWL.map((e,i)=>{const me=mine.includes(e.id),gk=e.pos==='GOL';return `<div class="lg-r hw-r ${me?'me':''}" data-hw="${i}" role="button" tabindex="0"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.clubs,'',34)}<span class="lg-n"><b>${FLAG[e.nat]?flag(e.nat,11)+' ':''}${String(e.n).replace(/[<>&]/g,'')}${me?` <i>${L3('você','you','tú')}</i>`:''}</b><small>${hwLv(e.pts)} · ${e.t} ${e.t===1?L3('título','title','título'):L3('títulos','titles','títulos')} · ${e.g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}</small></span><span class="lg-s">${e.pts}<small>pts</small></span></div>`}).join('')}</div></div>`);
+ openSheet(T,`<div data-notr><div class="lg-t" id="hwl">${HWL.map((e,i)=>{const me=mine.includes(e.id),gk=e.pos==='GOL';return `<div class="lg-r hw-r ${me?'me':''}" data-hw="${i}" role="button" tabindex="0"><span class="lg-p">${md[i]||(i+1)+'º'}</span>${crest(e.clubs,'',34)}<span class="lg-n"><b>${FLAG[e.nat]?flag(e.nat,11)+' ':''}${String(e.n).replace(/[<>&]/g,'')}${me?` <i>${L3('você','you','tú')}</i>`:''}</b><small>${hwLv(e.pts,e.ovr)} · ${e.t} ${e.t===1?L3('título','title','título'):L3('títulos','titles','títulos')} · ${e.g} ${gk?L3('sem sofrer','clean sheets','sin recibir'):L3('gols','goals','goles')}</small></span><span class="lg-s">${e.pts}<small>pts</small></span></div>`}).join('')}</div></div>`);
  document.querySelectorAll('.sheet [data-hw]').forEach(r=>r.onclick=()=>hwCard(+r.dataset.hw))}
 function buildCar(H,gk,max){const bc={},aw={},tt={};
  H.forEach(h=>{const o=bc[h.club]??={n:h.club,y:[],g:0,t:0};o.y.push(h.y);o.g+=(gk?h.cs:h.g)||0;o.t+=clubT(h).length;(h.aw||[]).forEach(t=>aw[t]=(aw[t]||0)+1);(h.titles||[]).forEach(t=>tt[t]=(tt[t]||0)+1)});
