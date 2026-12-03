@@ -1980,7 +1980,7 @@ async function hofSend(auto){const b=$('#hwsend');if(!S||S.hofw||!b)return;const
  let car='';try{car=JSON.stringify(buildCar(S.hist,S.pos==='GOL',2900))}catch(x){}
  if(car)F.car={stringValue:car};
  try{const post=()=>fetch(`${FBU}/hof?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:F})});let r=await post();if(r.status===403&&F.car){delete F.car;r=await post()}if(!r.ok)throw new Error(r.status);const j=await r.json();const id=j.name.split('/').pop();
-  const M=hwMine();M.push(id);localStorage.setItem('rumo-hofw',JSON.stringify(M.slice(-30)));try{sent.push(sig);localStorage.setItem('rumo-hofsig',JSON.stringify(sent.slice(-60)))}catch(x){}S.hofw=id;save();ccLate();track('hall-enviado','Entrou no Hall da Fama');
+  const M=hwMine();M.push(id);localStorage.setItem('rumo-hofw',JSON.stringify(M.slice(-30)));try{sent.push(sig);localStorage.setItem('rumo-hofsig',JSON.stringify(sent.slice(-60)))}catch(x){}S.hofw=id;save();ccLate(e.s);track('hall-enviado','Entrou no Hall da Fama');
   b.textContent=L3('✓ Carreira enviada','✓ Career submitted','✓ Carrera enviada');const rk=await hwRank(Math.round(e.s));
   toast(rk?L3(`Você entrou no Hall da Fama em ${rk}º lugar!`,`You entered the Hall of Fame in #${rk}!`,`¡Entraste al Salón de la Fama en el puesto ${rk}!`):L3('Carreira enviada!','Career submitted!','¡Carrera enviada!'));if(!auto)hofSheet(id,rk);else{const c=document.querySelector('.hw-card p');if(c&&rk)c.innerHTML=L3(`Sua carreira entrou automaticamente no ranking mundial em <b>${rk}º lugar</b>.`,`Your career automatically entered the world ranking at <b>#${rk}</b>.`,`Tu carrera entró automáticamente al ranking mundial en el <b>puesto ${rk}</b>.`)}}
  catch(err){window.__hofBusy=null;b.style.display='';b.disabled=false;b.textContent=L3('Entrar no Hall da Fama','Join the Hall of Fame','Entrar al Salón de la Fama');if(!auto)toast(L3('Sem conexão. Tente de novo.','No connection. Try again.','Sin conexión. Inténtalo de nuevo.'))}}
@@ -2066,12 +2066,12 @@ function concSheet(){track('concurso-aberto','Concurso: viu regras');
  <div class="stack" style="margin-top:12px">${concOn()?`<button class="btn w" id="ccstart">🎄 ${L3('Começar carreira premiada','Start prize career','Empezar carrera premiada')}</button>`:''}<a class="btn w sec xbtn" href="https://x.com/rumoalenda" target="_blank" rel="noopener" data-x>${L3('Seguir @rumoalenda','Follow @rumoalenda','Seguir a @rumoalenda')}</a></div></div>`);
  {const b=document.getElementById('ccstart');if(b)b.onclick=()=>{track('concurso-comecar','Concurso: começar carreira premiada');document.querySelector('.sheet')?.remove();document.body.style.overflow='';ccPre(()=>create())}}}
 function ccFields(h,x,pix,pag,pts){return {hof:{stringValue:String(h||'')},n:{stringValue:String(S.name).slice(0,24)},x:{stringValue:x.slice(0,30)},pix:{stringValue:pix.slice(0,80)},pag:{stringValue:(pag.slice(0,29)+' · '+ccCod()).slice(0,40)},pts:{integerValue:String(pts||0)}}}
-async function ccLate(){if(!S.ccSent||!S.ccData||S.ccSent2||!S.hofw)return;const D=S.ccData;
- try{const r=await fetch(`${FBU}/concurso?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:ccFields(S.hofw,D.x,D.pix,D.pag,Math.round((window.__share||{}).sc||0))})});if(r.ok){S.ccSent2=1;save()}}catch(e){}}
+async function ccLate(pts){if(!S.ccSent||!S.ccData||S.ccSent2||!S.hofw)return;const D=S.ccData;
+ try{const r=await fetch(`${FBU}/concurso?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:ccFields(S.hofw,D.x,D.pix,D.pag,Math.round(pts||0))})});if(r.ok){S.ccSent2=1;save()}}catch(e){}}
 function ccNewCod(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='RL';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
 function ccApply(){const P=window.__ccPend;window.__ccPend=null;if(!P||!S)return;
  S.ccCod=P.cod;S.ccData={x:P.x,pix:P.pix,pag:P.pag};S.ccSent=1;try{save()}catch(e){}
- fetch(`${FBU}/concurso?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:ccFields('inicio-'+P.cod,P.x,P.pix,P.pag,0)})}).catch(()=>{});
+ /* a inscrição só vai para o Firebase no fim da carreira, já com a pontuação */
  track('concurso-inscrito','Concurso: inscrição no início')}
 function ccPre(next){if(PIXAPI||!concOn()){next();return}
  document.getElementById('ccgate')?.remove();const cod=ccNewCod();let copied=0;
