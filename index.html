@@ -2973,6 +2973,10 @@ const LENDA_CL={"BRA": ["Flamengo", "Palmeiras", "Botafogo", "Atlético Mineiro"
 (function(){const s=document.createElement('style');s.textContent='.if-sec{border:1px solid rgba(255,255,255,.1);border-radius:14px;margin:10px 0;padding:0 14px;background:rgba(255,255,255,.03)}.if-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:15px 0;font:800 17px system-ui;color:#fff}.if-sec>summary::-webkit-details-marker{display:none}.if-sec>summary::after{content:"▾";font-size:18px;color:#b6f24a;transition:transform .2s}.if-sec[open]>summary::after{transform:rotate(180deg)}.if-sec[open]{padding-bottom:12px}.if-sec .if-s{margin-top:12px}.if-mus{margin-top:12px;opacity:.85}';document.head.appendChild(s)})();
 
 </script><script>
+/* auto-atualização do app */
+(function(){var V='202612232012';window.RLV=V;var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;fetch('/?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=0;var m=t.match(/var V='(\d+)'/);if(m&&m[1]>V){try{sessionStorage.setItem('rl-upd',m[1])}catch(e){}location.reload()}}).catch(function(){busy=0})}
+ if(location.protocol.indexOf('http')==0){setTimeout(chk,1500);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')chk()});setInterval(chk,300000)}})();
+/* fim auto */
 /* ===== versão pública (site): sem tela de login, Pro bloqueado, Lite só com o clube mais fraco da Série D de cada estado ===== */
 try{if(!localStorage.getItem('rl-user'))localStorage.setItem('rl-user',JSON.stringify({p:'Convidado',n:'Jogador'}));localStorage.removeItem('rl-pro')}catch(e){}
 gate=function(){try{localStorage.setItem('rl-user',JSON.stringify({p:'Convidado',n:'Jogador'}))}catch(e){}home()};
@@ -2994,6 +2998,18 @@ mqStart=function(fb){const L=(window.__MUNDO||fb||[]).filter(Boolean);if(!L.leng
 /* escudos passando: só os clubes mais famosos do Brasil e do mundo */
 try{const FAM=['Flamengo','Real Madrid','Corinthians','Manchester City','Palmeiras','Bayern de Munique','São Paulo','Paris Saint-Germain','Santos','Chelsea','Vasco','Boca Juniors','Grêmio','River Plate','Internacional','Al-Hilal','Cruzeiro','Inter Miami','Atlético-MG','Peñarol','Botafogo','Al Ahly','Fluminense','Nacional','Bahia','Colo-Colo','Athletico-PR','Monterrey'];
  window.__MUNDO=FAM.map(n=>CR[n]).filter(Boolean);window.__mqL=1}catch(e){}
+/* botão "Baixar app" no topo do início (igual ao modo Lenda) */
+var APPEV=null;function rlIsApp(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function rlTrack(a,b){try{if(typeof track=='function')track(a,b)}catch(e){}}
+function rlAppHow(){var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);hmModal('<h3 style="margin:0 0 10px">📲 Baixar o app</h3><ol style="margin:0;padding-left:20px;line-height:1.6">'+(ios?'<li>Abra rumoalenda.com.br no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li>':'<li>Abra rumoalenda.com.br no <b>Chrome</b>.</li><li>Toque no menu <b>⋮</b> no canto de cima.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>')+'</ol><p style="opacity:.7;font-size:13px;margin:10px 0 0">O app abre em tela cheia, direto do ícone, e atualiza sozinho.</p>')}
+function rlAppBtn(){var top=document.querySelector('.hm-top');if(!top)return;var b=document.getElementById('dlapp');if(rlIsApp()){if(b)b.remove();return}
+ if(!b){b=document.createElement('button');b.id='dlapp';b.className='dlapp';b.textContent='Baixar app ↓';var lg=top.querySelector('.hm-logo');lg?lg.after(b):top.prepend(b)}
+ b.onclick=function(){rlTrack('app-baixar-inicio','Clicou em Baixar app (início)');if(APPEV){APPEV.prompt();APPEV.userChoice.then(function(r){if(r&&r.outcome==='accepted'){rlTrack('app-instalar-aceitou','Aceitou instalar o app');b.remove()}}).catch(function(){});APPEV=null}else rlAppHow()}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();APPEV=e;rlAppBtn()});
+window.addEventListener('appinstalled',function(){var b=document.getElementById('dlapp');if(b)b.remove()});
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+{const _h=home;home=function(){_h();rlAppBtn()}}
+(function(){var s=document.createElement('style');s.textContent='.hm-top .dlapp{display:inline-flex;align-items:center;gap:3px;margin-left:8px;margin-right:auto;padding:7px 12px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d4d,#d91e1e);color:#fff;font:700 13px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 12px rgba(217,30,30,.45);cursor:pointer;flex-shrink:0}';document.head.appendChild(s)})();
 if(typeof MODE=='undefined'||!MODE)home();
 /* tela sempre preenchida: celular em "versão para computador" ou tablet em pé => amplia o jogo até ocupar a largura */
 (function(){function fit(){const w=innerWidth,h=innerHeight,pw=h>w*1.15&&w>=560;document.body.classList.toggle('pw',pw);document.body.style.zoom=pw?String(w/440):''}
