@@ -1,0 +1,2 @@
+window.RL_MAIL='david@saintsprojetos.com.br';
+window.RL_PIX='00020126450014br.gov.bcb.pix0123davids.s18.ds@gmail.com52040000530398654042.995802BR5912DAVID SANTOS6009SAO PAULO62070503***63046DE3';
