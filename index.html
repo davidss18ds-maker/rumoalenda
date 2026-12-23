@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumo à Lenda · Modo SAF (prévia)</title>
+<script>/* SAF Pro bloqueado: sem simulação de compra (Em breve) */
+try{if(/rumoalenda\.com\.br$/.test(location.hostname))localStorage.removeItem('rl-pro')}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lg-b.pix,.lg-b.card');if(b){e.preventDefault();e.stopImmediatePropagation()}},true);
+(function(){function fix(){document.querySelectorAll('.lg-b.pix,.lg-b.card').forEach(function(b){var p=b.parentNode;if(!p.querySelector('.lg-soon')){var d=document.createElement('div');d.className='lg-soon';d.innerHTML='🔒 <b>Em breve</b><br><span>O SAF Pro ainda não está à venda. Enquanto isso, jogue o SAF Lite e o Modo Lenda grátis.</span>';b.before(d)}});document.querySelectorAll('.lg-b.pix,.lg-b.card,.lg-note').forEach(function(x){x.remove()});document.querySelectorAll('.lg-soon').forEach(function(d){[].forEach.call(d.parentNode.children,function(c){if(c!==d&&/Pagamento único/.test(c.textContent)&&!c.querySelector('.lg-soon'))c.remove()})})}
+ new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+ var s=document.createElement('style');s.textContent='.lg-b.pix,.lg-b.card,.lg-note{display:none!important}.lg-soon{text-align:center;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:16px;line-height:1.45}.lg-soon span{opacity:.75;font-size:14px}';document.head.appendChild(s)})();
+</script>
 <style>
 :root{--bg:#050806;--card:#121814;--line:#232c25;--acc:#b8f24d;--gold:#ffd54a;--red:#ff5d5d;--blue:#7cc8ff;--mute:#8f9a91}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(80% 40% at 50% 0,#22200d,var(--bg) 70%);color:#fff;font:15px/1.4 system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center;min-height:100vh}
