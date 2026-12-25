@@ -827,7 +827,7 @@ ${sn?`<text x="70" y="44" text-anchor="middle" font-family="Barlow Condensed, sa
  main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const old=mode;mode=b.dataset.mode;main.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
   if(mode==='gol')setPos('GOL');else if(old==='gol')setPos('ATA');main.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('off',mode==='gol'&&x.dataset.p!=='GOL'))});
  $('#pn')&&($('#pn').oninput=()=>$('#pn').classList.remove('need'));$('#go').onclick=()=>{const typed=$('#pn').value.trim();if(typed.length<2){const pn=$('#pn');pn.classList.add('need');pn.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>pn.focus(),300);toast(L3('Digite o nome do jogador','Type the player name','Escribe el nombre del jugador'));return}const name=typed;const num=cl(parseInt($('#pnum').value)||10,1,99);lastPre={mode,nat,uf,pos,name:typed,num,sel:{...sel}};
-  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={v2:1,pro:null,mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:(()=>{const x=R();return x<.05?ri(62,68):x<.23?ri(69,78):x<.66?ri(79,83):x<.94?ri(84,88):ri(90,96)})(),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
+  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={v2:1,pro:null,mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:(()=>{const x=R();return x<.14?ri(58,66):x<.48?ri(67,75):x<.81?ri(76,81):x<.955?ri(82,86):x<.99?ri(87,89):ri(90,94)})(),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
   if(sel.ori===1){S.pot=S.pot>=90?S.pot+2:Math.min(88,S.pot+2);S.fame=3}if(sel.ori===2){S.pot-=1;S.mor=72}if(sel.edu===1){S.pot-=1}if(sel.edu===0){S.ovr=57}
   if(mode==='raiz'){S.ovr-=4;S.fame=0;S.mor=Math.max(S.mor,70)}
   if(mode==='estrela'){S.ovr+=4;S.fame=18}
@@ -964,7 +964,7 @@ function pickClub(f){const l=CLUBS.filter(c=>c[0]!==S.club&&f(c,S.cr[c[0]]));if(
 function applyFx(fx){const o=S.ovr;
  if(fx.ban)S.ban=1;if(fx.pos)S.pos=fx.pos;if(fx.nt)S.nt=fx.nt;if(fx.agent)S.agent=1;if(fx.end)S.endNow=1;
  if(fx.move){const n=fx.move;moveTo(n,fx.mult||1,fx.why)}
- if(fx.neg){S.mid={n:fx.neg,neg:true,sal:salOf(fx.neg),yrs:yrsOf(),mo:'julho'}}S.ovr=cl(S.ovr+(fx.ovr||0),40,99);S.mor=cl(S.mor+(fx.mor||0),0,100);S.fame=cl(S.fame+(fx.fame||0),0,100);S.inj=cl(S.inj+(fx.inj||0),-.1,.6);S.bonus+=fx.bonus||0;S.prev+=fx.prev||0;if(fx.pot)S.pot=cl(S.pot+fx.pot,40,99);if(fx.up)promote(S.club,'tec');S.gb=(S.gb||0)+(fx.gb||0);return S.ovr-o}
+ if(fx.neg){S.mid={n:fx.neg,neg:true,sal:salOf(fx.neg),yrs:yrsOf(),mo:'julho'}}S.ovr=cl(S.ovr+((fx.ovr||0)>0?((R()<.55)?fx.ovr:0):(fx.ovr||0)),40,99);S.mor=cl(S.mor+(fx.mor||0),0,100);S.fame=cl(S.fame+(fx.fame||0),0,100);S.inj=cl(S.inj+(fx.inj||0),-.1,.6);S.bonus+=fx.bonus||0;S.prev+=fx.prev||0;if(fx.pot)S.pot=cl(S.pot+(fx.pot>0?Math.max(1,fx.pot-1):fx.pot),40,99);if(fx.up)promote(S.club,'tec');S.gb=(S.gb||0)+(fx.gb||0);return S.ovr-o}
 
 /* ---------- hub ---------- */
 const ATT={GOL:[['MER',2],['MÃO',1],['CHU',-8],['REF',3],['VEL',-6],['POS',0]],ZAG:[['RIT',-6],['FIN',-25],['PAS',-8],['DRI',-12],['DEF',4],['FÍS',3]],LAT:[['RIT',4],['FIN',-14],['PAS',-1],['DRI',-3],['DEF',0],['FÍS',-2]],VOL:[['RIT',-5],['FIN',-10],['PAS',1],['DRI',-4],['DEF',2],['FÍS',3]],MEI:[['RIT',-2],['FIN',-3],['PAS',4],['DRI',3],['DEF',-20],['FÍS',-6]],PON:[['RIT',6],['FIN',-1],['PAS',-2],['DRI',4],['DEF',-28],['FÍS',-8]],ATA:[['RIT',2],['FIN',5],['PAS',-6],['DRI',1],['DEF',-30],['FÍS',1]]};
@@ -1397,8 +1397,8 @@ function simSeason(){
  if(S.ovr>=86&&nota>=7.3&&R()<.5)aw.push('Seleção da temporada');
  /* evolução */
  const A=S.mode==='gol'&&S.age>=28?S.age-2:S.age;let gr=A<=18?ri(2,5):A<=21?ri(1,4):A<=24?ri(0,3):A<=27?ri(0,2):A<=30?ri(-1,1):A<=33?ri(-2,0):A<=36?ri(-3,-1):ri(-4,-2);
- if(S.mode==='raiz'&&S.age<=22&&R()<.5)gr+=1;if(S.mode==='mald'&&gr>0&&R()<.3)gr-=1;if(A<=26&&gr>=0){const gp=S.pot-S.ovr;if(gp>=16)gr+=2;else if(gp>=9)gr+=1}
- if(gr>0){const dev=cl(share*.85*(1-inj)+(s20?s20.j/30*(PRO?.35:.6):0),0,.8);gr=Math.round(gr*(.6+.7*dev));if(S.ovr>=S.pot-5&&R()<.5)gr=Math.min(gr,1);if(S.ovr+gr>S.pot)gr=Math.max(0,Math.min(gr,S.pot-S.ovr+(R()<.3?1:0)))}
+ if(S.mode==='raiz'&&S.age<=22&&R()<.5)gr+=1;if(S.mode==='mald'&&gr>0&&R()<.3)gr-=1;if(A<=26&&gr>=0){const gp=S.pot-S.ovr;if(gp>=16)gr+=1;else if(gp>=9&&R()<.5)gr+=1}
+ if(gr>0){const dev=cl(share*.85*(1-inj)+(s20?s20.j/30*(PRO?.35:.6):0),0,.8);gr=Math.round(gr*(.6+.7*dev));if(S.ovr>=S.pot-5&&R()<.7)gr=Math.min(gr,1);if(S.ovr>=84&&gr>1&&R()<.6)gr=1;if(S.ovr+gr>S.pot)gr=Math.max(0,Math.min(gr,S.pot-S.ovr+(R()<.3?1:0)))}
  else if(S.prev)gr=Math.min(0,gr+1);
  const o0=S.ovr;S.ovr=cl(S.ovr+gr,40,99);
  S.fame=cl(Math.round(S.fame*.93+titles.length*4+g/6+a/10+aw.length*7+(nj?3:0)),0,100);
