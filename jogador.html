@@ -1431,8 +1431,8 @@ function simSeason(){
  for(const x of CLUBS)S.cr[x[0]]=cl(Math.round(S.cr[x[0]]+(x[2]-S.cr[x[0]])*.4+ri(-2,2)),52,92);
  if(S.year>=YN||S.endNow){S.over=true;return}
  S.phase='offers';S.offers=S.pend?[]:genOffers().filter(f=>!(S.v2&&!S.pro&&(f.t==='loan'||f.loan)));if(S.v2&&!S.pro){S.offers=S.offers.filter(f=>S.ovr>=71||ctry(f.n)===ctry(S.club));if(S.offers.length<3){const sv=[S.sell,S.watch,S.renew];const ex=genOffers().filter(f=>!(f.t==='loan'||f.loan)&&ctry(f.n)===ctry(S.club)&&!S.offers.some(o=>o.n===f.n));S.offers.push(...ex.slice(0,3-S.offers.length));[S.sell,S.watch,S.renew]=sv}}
- /* sul-americano que acabou de subir ao profissional: sempre recebe proposta de clube brasileiro */
- if(S.v2&&S.pro&&!S.brO&&S.pro.y>=S.year-1&&S.nat!=='BRA'&&CO[S.nat]&&CO[S.nat][1]==='SA'){S.brO=1;const need=2-S.offers.filter(f=>ctry(f.n)==='BRA').length;if(need>0){const bp=CLUBS.filter(c=>c[1]==='BRA'&&c[0]!==S.club&&!S.offers.some(f=>f.n===c[0]));draw(bp,c=>Math.exp(-Math.abs(S.cr[c[0]]-(S.ovr+3))/5),need).forEach(c=>{const f={n:c[0],sal:salOf(c[0]),yrs:yrsOf(),t:'perm'};f.fee=feeOf(f.n,f.t);f.luv=luvas(f.sal,f.yrs);S.offers.unshift(f)})}}}
+ /* sul-americano que acabou de subir ao profissional: sempre recebe proposta de clube brasileiro da Série A ou B, conforme o overall */
+ if(S.v2&&S.pro&&!S.brO&&S.pro.y>=S.year-1&&S.nat!=='BRA'&&CO[S.nat]&&CO[S.nat][1]==='SA'){S.brO=1;const need=2-S.offers.filter(f=>ctry(f.n)==='BRA'&&brDiv(f.n)<=1).length;if(need>0){const dv=S.ovr>=76?[0]:S.ovr<66?[1]:[0,1];const bp=CLUBS.filter(c=>c[1]==='BRA'&&c[0]!==S.club&&!S.offers.some(f=>f.n===c[0])&&dv.includes(brDiv(c[0])));draw(bp,c=>Math.exp(-Math.abs(S.cr[c[0]]-(S.ovr+3))/5),need).forEach(c=>{const f={n:c[0],sal:salOf(c[0]),yrs:yrsOf(),t:'perm'};f.fee=feeOf(f.n,f.t);f.luv=luvas(f.sal,f.yrs);S.offers.unshift(f)})}}}
 
 /* salário anual em mil euros: cresce forte com o tamanho do clube; mostrado em reais por mês */
 /* quanto cada mercado paga em relação ao Brasil */
