@@ -2251,6 +2251,10 @@ function lmBuild(rec){
  if(nt&&rec.nj){const nats=Object.keys(NAT).filter(k=>k!==nt);const sm=SAcal?['Mar','Jun','Set','Out','Nov']:['Set','Out','Nov','Mar'];const tour=natTitles.length||rec.nj>=6;
   for(let i=0;i<rec.nj;i++){let m=sm[i%sm.length];if(tour&&i>=rec.nj-3){m=months.includes('Jun')?'Jun':months[months.length-1]}if(!months.includes(m))m=months[months.length-1];add({m,cp:L3('Seleção','National team','Selección'),k:'nt',o:mi(nats),nat:1,h:R()<.5})}
   natTitles.forEach(t=>{let m=months.includes('Jun')?'Jun':months[months.length-1];add({m,cp:t,k:'fin',o:mi(nats),nat:1,big:1,win:1,lab:L3('Final','Final','Final'),h:R()<.5})})}
+ /* jogos grandes = só contra os gigantes do país (no máximo 6 por temporada) */
+ const giants=CLUBS.filter(x=>x[1]===cc&&x[0]!==rec.club).sort((p,q)=>(S.cr[q[0]]??q[2])-(S.cr[p[0]]??p[2])).slice(0,cc==='BRA'?8:3).map(x=>x[0]);
+ M.forEach(x=>{x.big=!x.nat&&giants.includes(x.o)?1:0;if(x.big&&!x.lab)x.lab=L3('Jogo grande','Big match','Partido grande')});
+ {const bg=M.filter(x=>x.big).sort((p,q)=>(x=>x.k==='fin'?1:0)(q)-(x=>x.k==='fin'?1:0)(p)||(S.cr[q.o]??0)-(S.cr[p.o]??0));bg.slice(6).forEach(x=>{x.big=0;if(x.lab===L3('Jogo grande','Big match','Partido grande'))x.lab=null})}
  /* ordem por mês */
  const ord=x=>months.indexOf(x.m);M.forEach((x,i)=>x.i=i);M.sort((a,b)=>ord(a)-ord(b)||a.i-b.i);
  /* quem joga: j jogos de clube + nj pela seleção */
@@ -2327,7 +2331,7 @@ function applyLive(x,g,a,n){
 
 /* ---------- jogo ao vivo com decisões ---------- */
 function moments(x){
- const P=S.pos,o=S.ovr;const base=cl(.28+(o-68)*.012,.16,.6);
+ const P=S.pos,o=S.ovr;const myR=S.cr[S.lm.club]??70,opR=x.nat?75:(S.cr[x.o]??(club(x.o)||[0,0,75])[2]);const base=cl(.2+(o-70)*.01-(opR-myR)*.012,.08,.42);
  const atk=[
   {t:L3('Você recebe na cara do gol!','You are through on goal!','¡Quedas mano a mano con el arquero!'),o:[[L3('Chutar forte no canto','Shoot hard to the corner','Remate fuerte al palo'),'g',base],[L3('Tocar por cobertura','Chip the keeper','Picarla por encima'),'g',base*.75],[L3('Rolar para o companheiro','Square it to a teammate','Pasarla al compañero'),'a',base+.12]]},
   {t:L3('Falta perigosa na entrada da área.','Dangerous free kick at the edge of the box.','Tiro libre peligroso al borde del área.'),o:[[L3('Bater no ângulo','Aim for the top corner','Al ángulo'),'g',base*.55],[L3('Bater por baixo da barreira','Under the wall','Por debajo de la barrera'),'g',base*.45],[L3('Cruzar na área','Cross into the box','Centro al área'),'a',base*.6]]},
@@ -2342,8 +2346,9 @@ function moments(x){
   {t:L3('Atacante sai cara a cara com você.','Striker one-on-one with you.','Delantero mano a mano contigo.'),d:1,o:[[L3('Sair abafando','Rush out','Salir a achicar'),'d',base+.15],[L3('Ficar na linha','Stay on your line','Quedarse en la línea'),'d',base+.08]]},
   {t:L3('Chute de longe, a bola desvia no caminho!','Long shot takes a deflection!','¡Remate lejano con desvío!'),d:1,o:[[L3('Espalmar para o lado','Parry it wide','Desviar al costado'),'d',base+.3],[L3('Tentar segurar','Try to hold it','Intentar atraparla'),'d',base+.12]]}];
  const pool=isGK(P)?gk:isAtk(P)?atk:[def[0],def[1],atk[2],def[2]];
- const n=isGK(P)?2:3;const out=[];const used=new Set();
+ const n=isGK(P)?3:3;const out=[];const used=new Set();
  while(out.length<n){const k=Math.floor(R()*pool.length);if(used.has(k)&&used.size<pool.length)continue;used.add(k);out.push(pool[k])}
+ if(!isGK(P)&&!out.some(q=>q.d))out.push(def[0]);
  return out}
 function liveOpen(idx){
  const L=S.lm,x=L.M[idx];
@@ -2354,7 +2359,7 @@ function liveOpen(idx){
  const ev=[];
  for(let k=0;k<mateGoals;k++)ev.push({m:ri(5,88),t:'us'});
  for(let k=0;k<plannedTh;k++)ev.push({m:ri(5,88),t:'th'});
- const mm=[ri(14,30),ri(40,62),ri(68,86)];ms.forEach((q,k)=>ev.push({m:mm[k],t:'k',q}));
+ const mm=[ri(10,25),ri(30,44),ri(52,68),ri(72,87)];ms.forEach((q,k)=>ev.push({m:mm[k],t:'k',q}));
  ev.sort((a,b)=>a.m-b.m);
  let min=0,us=0,th=0,g=0,a=0,ok=0,bad=0,speed=110,timer=null,busy=false,done=false;const log=[];
  const myN=meName(x),opN=oName(x);
