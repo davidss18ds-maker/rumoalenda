@@ -775,8 +775,8 @@ if(location.hash==='#hof'){history.replaceState(null,'',location.pathname);windo
  document.body.classList.add('hofonly');const mo=new MutationObserver(()=>{if(!document.querySelector('.sheet')){mo.disconnect();location.href='/'}});mo.observe(document.body,{childList:true})}catch(e){}},150)})}
 
 const MODES={cla:['Clássico','Começa num clube pequeno e vai subindo.','⚽'],raiz:['Raiz','Sai da várzea para um time modesto. Cresce mais rápido.','🔥'],estrela:['Estrela','Joia de um gigante. Mais talento, menos espaço.','⭐'],gol:['Goleiro','Só no gol. Joga em alto nível até mais tarde.','🧤']};
-const ORI=[['Escolinha do bairro','Começa em clube menor, joga mais'],['Peneira de clube grande','Clubes fortes, mais concorrência'],['Projeto social','Mais moral e garra, menos vitrine']];
-const AGS=[['Sozinho','Sem ajuda nem atrito'],['O pai','Abre portas cedo, pode atrapalhar depois'],['Empresário','Melhores propostas, cobra 10% do salário']];
+const ORI=[['Escolinha do bairro','Clube pequeno, mais minutos'],['Peneira de clube grande','Clube forte, mais concorrência'],['Projeto social','Mais garra, menos vitrine']];
+const AGS=[['Sozinho','Sem ajuda'],['O pai','Ajuda no início'],['Empresário','Mais propostas, fica com 10%']];
 const EDU=[['Só futebol','+1 de overall já no início'],['Terminar a escola','Evolui um pouco menos, mas tem plano B']];
 
 /* ---- botão de voltar (canto superior esquerdo) ---- */
@@ -814,9 +814,8 @@ ${sn?`<text x="70" y="44" text-anchor="middle" font-family="Barlow Condensed, sa
  <p class="sect">POSIÇÃO</p><div class="pos">${POSV.map(k=>[k,POS[k]]).map(([k,v])=>`<button data-p="${k}" class="${k===pos?'on':''}${mode==='gol'&&k!=='GOL'?' off':''}"><b>${k}</b><small>${v[0]}</small></button>`).join('')}</div>
  <p class="sect">ONDE VOCÊ COMEÇOU</p><div class="opts" data-g="ori">${ORI.map((o,i)=>`<button data-v="${i}" class="${i===sel0.ori?'on':''}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div>
  <p class="sect">QUEM CUIDA DA CARREIRA</p><div class="opts" data-g="ag">${AGS.map((o,i)=>`<button data-v="${i}" class="${i===sel0.ag?'on':''}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div>
- <p class="sect">ESTUDOS</p><div class="opts" data-g="edu">${EDU.map((o,i)=>`<button data-v="${i}" class="${i===sel0.edu?'on':''}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div>
- <p class="sect">RITMO DA TEMPORADA</p><div class="opts" data-g="rit"><button data-v="0" class="on"><b>Completa</b><small>Mês a mês, com os jogos grandes ao vivo</small></button><button data-v="1"><b>Rápida</b><small>A temporada passa de uma vez</small></button></div>
- <p class="sect">EVOLUÇÃO</p><div class="opts" data-g="evo"><button data-v="0" class="on"><b>Realista</b><small>Difícil passar de 80 · vale para o ranking mundial</small></button><button data-v="1"><b>Clássica</b><small>Evolui mais rápido · fica fora do ranking mundial</small></button></div>
+ <p class="sect">RITMO DA TEMPORADA</p><div class="opts" data-g="rit"><button data-v="0" class="on"><b>Completa</b><small>Mês a mês, jogos ao vivo</small></button><button data-v="1"><b>Rápida</b><small>Temporada de uma vez</small></button></div>
+ <p class="sect">EVOLUÇÃO</p><div class="opts" data-g="evo"><button data-v="0" class="on"><b>Realista</b><small>Mais difícil, vale ranking</small></button><button data-v="1"><b>Clássica</b><small>Mais rápida, sem ranking</small></button></div>
  <button class="btn w" id="go" style="margin-top:18px">Ver as 5 propostas →</button>`);
  const sel={...sel0};main.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[g.dataset.g]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
  const upd=()=>{const n=cl(parseInt($('#pnum').value)||0,0,99);$('#jy').innerHTML=jersey(n||'',$('#pn').value)};
@@ -829,8 +828,8 @@ ${sn?`<text x="70" y="44" text-anchor="middle" font-family="Barlow Condensed, sa
  main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const old=mode;mode=b.dataset.mode;main.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
   if(mode==='gol')setPos('GOL');else if(old==='gol')setPos('ATA');main.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('off',mode==='gol'&&x.dataset.p!=='GOL'))});
  $('#pn')&&($('#pn').oninput=()=>$('#pn').classList.remove('need'));$('#go').onclick=()=>{const typed=$('#pn').value.trim();if(typed.length<2){const pn=$('#pn');pn.classList.add('need');pn.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>pn.focus(),300);toast(L3('Digite o nome do jogador','Type the player name','Escribe el nombre del jugador'));return}const name=typed;const num=cl(parseInt($('#pnum').value)||10,1,99);lastPre={mode,nat,uf,pos,name:typed,num,sel:{...sel}};
-  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={v2:1,pro:null,mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:(()=>{const x=R();return x<.14?ri(58,66):x<.48?ri(67,75):x<.81?ri(76,81):x<.955?ri(82,86):x<.99?ri(87,89):ri(90,94)})(),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:sel.edu,dad:sel.ag===1,agent:sel.ag===2?1:0};
-  if(sel.ori===1){S.pot=S.pot>=90?S.pot+2:Math.min(88,S.pot+2);S.fame=3}if(sel.ori===2){S.pot-=1;S.mor=72}if(sel.edu===1){S.pot-=1}if(sel.edu===0){S.ovr=57}
+  track('carreira-criada','Carreira criada · '+nat+' · '+MODES[mode][0]);S={v2:1,pro:null,mode,nat,uf:nat==='BRA'?uf:null,name,num,pos,ovr:56,pot:(()=>{const x=R();return x<.14?ri(58,66):x<.48?ri(67,75):x<.81?ri(76,81):x<.955?ri(82,86):x<.99?ri(87,89):ri(90,94)})(),mor:65,fame:5,year:Y0,age:16,club:null,phase:'events',ev:[],used:[],hist:[],ach:[],att:Array.from({length:6},()=>ri(-3,3)),cr:Object.fromEntries(CLUBS.map(c=>[c[0],c[2]])),inj:0,bonus:0,prev:0,over:false,ori:sel.ori,ag:sel.ag,edu:-1,dad:sel.ag===1,agent:sel.ag===2?1:0};
+  if(sel.ori===1){S.pot=S.pot>=90?S.pot+2:Math.min(88,S.pot+2);S.fame=3}if(sel.ori===2){S.pot-=1;S.mor=72}S.ovr=57;
   if(mode==='raiz'){S.ovr-=4;S.fame=0;S.mor=Math.max(S.mor,70)}
   if(mode==='estrela'){S.ovr+=4;S.fame=18}
   ccApply();first()}}
