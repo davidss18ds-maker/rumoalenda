@@ -2997,7 +2997,7 @@ const LENDA_CL={"BRA": ["Flamengo", "Palmeiras", "Botafogo", "Atlético Mineiro"
 </script><script src="contato.js" onerror="this.remove()"></script>
 <script>
 /* auto-atualização do app */
-(function(){var V='202612232333';window.RLV=V;var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;fetch('/?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=0;var m=t.match(/var V='(\d+)'/);if(m&&m[1]>V){try{sessionStorage.setItem('rl-upd',m[1])}catch(e){}location.reload()}}).catch(function(){busy=0})}
+(function(){var V='202612282015';window.RLV=V;var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;fetch('/?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=0;var m=t.match(/var V='(\d+)'/);if(m&&m[1]>V){try{sessionStorage.setItem('rl-upd',m[1])}catch(e){}location.reload()}}).catch(function(){busy=0})}
  if(location.protocol.indexOf('http')==0){setTimeout(chk,1500);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')chk()});setInterval(chk,300000)}})();
 /* fim auto */
 /* ===== versão pública (site): sem tela de login, Pro bloqueado, Lite só com o clube mais fraco da Série D de cada estado ===== */
@@ -3070,4 +3070,13 @@ body.home.hfit #app{padding-bottom:10px!important;min-height:0!important}body.ho
 .hmx-b{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:#101814;color:#eef3ea;border-radius:18px 18px 0 0;padding:18px 18px 22px;box-sizing:border-box;font-size:14px;line-height:1.5}
 .hmx-b h3{margin:0 0 10px;font-size:18px}.hmx-b a{color:#b6f24a;font-weight:800}.hmx-s{font-size:11px;opacity:.6}.hmx-b .hm-cmp{display:table!important;width:100%}.hm-cmp2 td{font-size:12px;padding:6px 4px!important}.hm-nx{margin-top:14px;background:#16201b;border:1px dashed #b6f24a;border-radius:12px;padding:10px 12px}.hm-nx b{display:block;color:#b6f24a;margin-bottom:6px}.hm-nx span{display:block;font-size:13px;padding:3px 0;opacity:.9}.hmx-c{display:block;width:100%;margin-top:12px}`;document.head.appendChild(s)})();
 
-</script></body></html>
+</script><script>/* contagem regressiva do lançamento do SAF Pro: 05/01/2027 00:00 (Brasília) */
+(function(){var T=Date.parse('2027-01-05T03:00:00Z');
+function left(){var d=T-Date.now();if(d<=0)return null;var s=Math.floor(d/1000),D=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;var p=function(n){return(n<10?'0':'')+n};return (D?D+'d ':'')+p(h)+':'+p(m)+':'+p(x)}
+function tick(){var l=left();var f=document.getElementById('hmFull');
+ if(f&&f.classList.contains('soon')){var sm=f.querySelector('small');var t=l?'05/01 · faltam '+l:'Chegou! Atualize o app';if(sm&&sm.textContent!==t)sm.textContent=t;if(!f.querySelector('.cd-d')){var dd=document.createElement('span');dd.className='cd-d';dd.textContent='05/01';f.appendChild(dd)}}
+ document.querySelectorAll('.lg-soon').forEach(function(b){var c=b.querySelector('.cd-box');if(!c){c=document.createElement('div');c.className='cd-box';b.appendChild(c)}var t=l?'⏳ Lançamento em 05/01 · faltam <b>'+l+'</b>':'🎉 O SAF Pro foi lançado! Feche e abra o app para atualizar.';if(c.innerHTML!==t)c.innerHTML=t})}
+setInterval(tick,1000);tick();
+var st=document.createElement('style');st.textContent='#hmFull.soon small{font-variant-numeric:tabular-nums}#hmFull .cd-d{display:none}.cd-box{margin-top:10px;font:600 14px system-ui;color:#f6d33b;font-variant-numeric:tabular-nums}';document.head.appendChild(st)})();
+</script>
+</body></html>
